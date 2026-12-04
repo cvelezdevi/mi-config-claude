@@ -34,6 +34,13 @@ if ($LASTEXITCODE -ne 0) { Write-Host "No se pudo clonar la plantilla." -Foregro
 # Desvincula la plantilla original para que el juego sea un proyecto tuyo
 git -C $destino remote rename origin plantilla
 
+# Registra el juego en el segundo cerebro (si esta en la carpeta de proyectos)
+. "$PSScriptRoot\lib-proyectos.ps1"
+if ((Split-Path $destino -Parent) -eq $RaizProyectos) {
+    $ficha = Register-Proyecto -Nombre $Nombre -Area 'juegos'
+    Write-Host "Ficha en el segundo cerebro: $ficha"
+}
+
 Write-Host ""
 Write-Host "Listo: $destino" -ForegroundColor Green
 Write-Host "Abre esa carpeta en Claude (la raiz, donde esta CLAUDE.md) y escribe /start o /prototype con tu idea."

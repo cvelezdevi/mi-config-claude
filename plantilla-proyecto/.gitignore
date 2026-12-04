@@ -1,0 +1,8 @@
+# Obsidian: estado de ventanas (cambia en cada PC)
+docs/.obsidian/workspace.json
+docs/.obsidian/workspace-mobile.json
+docs/.trash/
+
+# Secretos
+.env
+.env.*

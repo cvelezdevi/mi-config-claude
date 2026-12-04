@@ -43,6 +43,47 @@ git clone https://github.com/cvelezdevi/segundo-cerebro.git
 
 Requisitos: Node.js (y Python 3 para UI UX Pro Max).
 
+## Crear un proyecto nuevo (con su propio cerebro)
+
+```powershell
+cd "$HOME\Documents\Proyectos César"
+powershell -ExecutionPolicy Bypass -File .\mi-config-claude\nuevo-proyecto.ps1 -Nombre mi-app
+```
+
+Crea `Proyectos César\mi-app` con:
+
+```
+mi-app/
+├── CLAUDE.md            ← Claude lo lee solo: cómo trabajar en este proyecto
+├── .gitignore
+└── docs/                ← cerebro del proyecto (ábrelo como bóveda en Obsidian)
+    ├── 00-Inicio.md     ← resumen, estado, próximos pasos
+    ├── 01-Vision.md     ← problema, cliente, modelo de negocio
+    ├── 02-Requisitos.md ← usuarios, historias, MVP
+    ├── 03-Arquitectura.md
+    ├── 04-Diseno-UX-UI.md
+    ├── 05-Datos-y-API.md
+    ├── 06-Roadmap.md
+    ├── 07-Riesgos.md
+    ├── Bitacora.md
+    ├── Mapa.canvas      ← mapa visual del proyecto
+    └── decisiones/      ← una nota por decisión
+```
+
+Y registra su ficha en `segundo-cerebro` (tablero, mapa general e inicio).
+Si la carpeta ya existe, solo agrega lo que falte: nunca sobrescribe.
+
+Opciones: `-Area negocio|diseno|desarrollo|marketing|herramientas`, `-SinGit`.
+
+## Sincronizar el segundo cerebro
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\mi-config-claude\sincronizar-proyectos.ps1
+```
+
+Crea la ficha de cualquier carpeta nueva y copia `estado`, `prioridad`, `area` y
+`descripcion` desde el `docs/00-Inicio.md` de cada proyecto.
+
 ## Crear un juego nuevo (Claude Code Game Studios)
 
 Plantilla por proyecto: cada juego es una copia propia con sus agentes, skills y hooks.

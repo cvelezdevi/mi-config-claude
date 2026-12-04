@@ -1,0 +1,27 @@
+{
+  "nodes": [
+    {"id":"inicio","type":"file","x":-250,"y":-120,"width":500,"height":240,"color":"6","file":"00-Inicio.md"},
+    {"id":"g-porque","type":"group","x":-900,"y":-420,"width":560,"height":560,"label":"¿Por qué? Negocio","color":"3"},
+    {"id":"vision","type":"file","x":-870,"y":-370,"width":500,"height":220,"file":"01-Vision.md"},
+    {"id":"riesgos","type":"file","x":-870,"y":-120,"width":500,"height":220,"file":"07-Riesgos.md"},
+    {"id":"g-que","type":"group","x":-900,"y":200,"width":560,"height":300,"label":"¿Qué? Producto","color":"4"},
+    {"id":"requisitos","type":"file","x":-870,"y":250,"width":500,"height":220,"file":"02-Requisitos.md"},
+    {"id":"g-como","type":"group","x":340,"y":-420,"width":560,"height":920,"label":"¿Cómo? Sistema","color":"5"},
+    {"id":"arquitectura","type":"file","x":370,"y":-370,"width":500,"height":260,"file":"03-Arquitectura.md"},
+    {"id":"diseno","type":"file","x":370,"y":-80,"width":500,"height":260,"file":"04-Diseno-UX-UI.md"},
+    {"id":"datos","type":"file","x":370,"y":210,"width":500,"height":260,"file":"05-Datos-y-API.md"},
+    {"id":"g-cuando","type":"group","x":-250,"y":560,"width":560,"height":300,"label":"¿Cuándo? Avance","color":"2"},
+    {"id":"roadmap","type":"file","x":-220,"y":610,"width":240,"height":220,"file":"06-Roadmap.md"},
+    {"id":"bitacora","type":"file","x":40,"y":610,"width":240,"height":220,"file":"Bitacora.md"}
+  ],
+  "edges": [
+    {"id":"e1","fromNode":"inicio","fromSide":"left","toNode":"g-porque","toSide":"right","label":"por qué"},
+    {"id":"e2","fromNode":"inicio","fromSide":"left","toNode":"g-que","toSide":"right","label":"qué"},
+    {"id":"e3","fromNode":"inicio","fromSide":"right","toNode":"g-como","toSide":"left","label":"cómo"},
+    {"id":"e4","fromNode":"inicio","fromSide":"bottom","toNode":"g-cuando","toSide":"top","label":"cuándo"},
+    {"id":"e5","fromNode":"vision","fromSide":"bottom","toNode":"riesgos","toSide":"top"},
+    {"id":"e6","fromNode":"requisitos","fromSide":"right","toNode":"diseno","toSide":"left"},
+    {"id":"e7","fromNode":"arquitectura","fromSide":"bottom","toNode":"diseno","toSide":"top"},
+    {"id":"e8","fromNode":"diseno","fromSide":"bottom","toNode":"datos","toSide":"top"}
+  ]
+}
