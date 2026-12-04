@@ -57,6 +57,40 @@ foreach ($l in Get-ChildItem (Join-Path $PSScriptRoot 'lanzadores') -File) {
     Write-Host "  $(Join-Path $raiz $l.Name)"
 }
 
+# Hook de inicio de sesion: aviso automatico del estado del proyecto
+Write-Host "=== Aviso de estado al abrir un proyecto ===" -ForegroundColor Cyan
+$destHooks = Join-Path $claudeHome 'hooks'
+New-Item -ItemType Directory -Force $destHooks | Out-Null
+Copy-Item (Join-Path $PSScriptRoot 'hooks\estado-proyecto.ps1') (Join-Path $destHooks 'estado-proyecto.ps1') -Force
+$settingsPath = Join-Path $claudeHome 'settings.json'
+$utf8SinBom = New-Object Text.UTF8Encoding($false)
+$settings = $null
+if (Test-Path $settingsPath) {
+    try { $settings = [IO.File]::ReadAllText($settingsPath, $utf8SinBom) | ConvertFrom-Json }
+    catch { Write-Host "  settings.json no es JSON valido: no se toca." -ForegroundColor Yellow; $settings = 'error' }
+}
+if ($settings -ne 'error') {
+    $rawSettings = if (Test-Path $settingsPath) { [IO.File]::ReadAllText($settingsPath, $utf8SinBom) } else { '' }
+    if ($rawSettings -match 'estado-proyecto\.ps1') {
+        Write-Host "  ya configurado en $settingsPath"
+    } else {
+        if (-not $settings) { $settings = New-Object PSObject }
+        if (-not $settings.hooks) { $settings | Add-Member -NotePropertyName hooks -NotePropertyValue (New-Object PSObject) -Force }
+        $ruta = ((Join-Path $destHooks 'estado-proyecto.ps1') -replace '\\', '/')
+        $entrada = [pscustomobject]@{ hooks = @([pscustomobject]@{
+            type = 'command'
+            command = "powershell -NoProfile -ExecutionPolicy Bypass -File `"$ruta`""
+            timeout = 15 }) }
+        $lista = @()
+        if ($settings.hooks.SessionStart) { $lista = @($settings.hooks.SessionStart) }
+        $lista += $entrada
+        $settings.hooks | Add-Member -NotePropertyName SessionStart -NotePropertyValue $lista -Force
+        if (Test-Path $settingsPath) { Copy-Item $settingsPath "$settingsPath.bak" -Force }
+        [IO.File]::WriteAllText($settingsPath, ($settings | ConvertTo-Json -Depth 20), $utf8SinBom)
+        Write-Host "  hook SessionStart agregado a $settingsPath"
+    }
+}
+
 if ($SoloPropias) { Write-Host "Listo (solo configuracion propia)." -ForegroundColor Green; exit 0 }
 
 # --- 3. Skills de negocio (revisadas y fijadas a una version concreta) ---------

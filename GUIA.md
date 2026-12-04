@@ -98,7 +98,7 @@ Proyectos César
 ## D. Rutina
 | Cuándo | Qué |
 |---|---|
-| Al empezar | Abre la sesión en la carpeta del proyecto. Claude lee `docs/00-Inicio.md`. |
+| Al empezar | Abre la sesión en la carpeta del proyecto. Un aviso automático (hook `hooks/estado-proyecto.ps1`) le pasa a Claude el estado: % del cerebro, fase, pendientes del plan y siguientes pasos; Claude te lo resume y sugiere qué sigue. Si la carpeta no tiene cerebro, te ofrece adaptarla. |
 | Tarea grande | *"Haz un plan en docs/PLAN.md"* → apruebas → al terminar cada fase puedes usar `/clear` y *"sigue con docs/PLAN.md"*. |
 | Ver qué tiene cargado Claude | `/memory` |
 | Al terminar | `/registrar-dia` y push. |

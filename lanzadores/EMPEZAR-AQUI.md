@@ -32,6 +32,8 @@ Claude hace las preguntas; tú solo respondes (con clics en las opciones o escri
 
 ## Cada día
 
+Al abrir una sesión en un proyecto, Claude te dice solo en qué va (% completado, fase, tareas abiertas) y qué sigue.
+
 | Quieres… | Escribe en Claude (sesión abierta en la carpeta del proyecto) |
 |---|---|
 | Seguir llenando el cerebro | `completa el proyecto` |

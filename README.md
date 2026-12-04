@@ -46,6 +46,9 @@ Las fuentes están en `lanzadores/`.
 
 ## Qué instala
 
+**Propio**: skills (`skills/`), agentes (`agentes/`), los `CLAUDE.md`, los lanzadores y un aviso automático
+al abrir cada proyecto (`hooks/estado-proyecto.ps1`, registrado como hook `SessionStart` en `~/.claude/settings.json`).
+
 **Diseño** (con `npx skills`):
 
 | Skill | Repositorio |
