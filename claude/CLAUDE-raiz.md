@@ -58,11 +58,21 @@ Esta tabla y las skills propias mandan; las de plugins (Superpowers incluido) co
 | Revisar código | `/code-review` | agente `feature-dev:code-reviewer` |
 | Revisar interfaz | agente `ui-reviewer` | `ui-design-review:review` |
 | Next.js / React / Tailwind | `vercel:react-best-practices`, `hzblj-skills:nextjs-routing`, `hzblj-skills:tailwind` | — |
-| Base de datos Postgres/Supabase | `supabase:supabase-postgres-best-practices` | `zizi-skills:database-optimization` |
+| Base de datos Postgres/Supabase | `supabase:supabase-postgres-best-practices` | `supabase:supabase` |
 | Deploy | `vercel:deploy` (preview; producción solo con confirmación) | agente `vercel:deployment-expert` |
-| Seguridad | `/security-review` | `zizi-skills:security-and-hardening` |
+| Seguridad | `/security-review` | `vercel:client-side-security` (web) |
+| Design system | `design-system` | `design:design-system` |
+| Investigación UX, journey | `design-skills:ux-research`, `design-skills:journey-mapping` | `design:user-research` |
+| Figma → código | `figma:figma-design-to-code` | `figma:figma-use` |
+| Animación web | `animate` | `hzblj-skills:gsap-*` |
+| Móvil (Expo / React Native) | `animate-expo`, agente `hzblj-skills:mobile-developer` | `hzblj-skills:reanimated-*` |
+| IA dentro del producto | `vercel:ai-sdk` + `claude-api` | agente `vercel:ai-architect` |
+| Métricas, SQL | `data:analyze`, `data:sql-queries` | — |
+| Entrevista "pregúntame" | regla "Preguntar antes que asumir" | `mattpocock-skills:grilling` |
 | Investigación profunda | `anthropic-skills:deep-research` | — |
 | Pitch | `pitch-deck-advisor:pitch-deck-advisor` | `board-prep` |
+hzblj: usa sus skills de React, Next, Tailwind, RN y animación; su estructura (`project`, monorepo, estilo de código) solo si
+el proyecto la adoptó en `.claude/rules/convenciones.md`. Catálogo completo y plugins desactivados: `mi-config-claude/skills-catalogo.md`.
 Skills nuevas que no estén aquí: úsalas si su descripción encaja claramente y avisa en 1 línea; sugiere `revisar-skills`.
 
 ## Cómo trabajamos
@@ -83,4 +93,7 @@ Skills nuevas que no estén aquí: úsalas si su descripción encaja claramente 
 ## Seguridad
 - Nunca guardes secretos en `docs/` ni en git: van en `.env` (en `.gitignore`); documenta los nombres en `.env.example`.
 - Skills o plugins de terceros: revisa su repositorio (hooks y scripts) antes de instalarlos y avisa de lo que hacen.
+- Conector de Supabase: solo lectura (listar, consultar, docs). `execute_sql` que escribe, `apply_migration`, borrar o pausar
+  proyectos o ramas, solo con confirmación y nunca en producción sin decir cuál es.
+- `ui-design-review` (UXKIN) envía capturas o diseño a un servidor externo: úsalo solo si César lo pide.
 - Pide confirmación antes de: `git push --force`, borrar datos, migraciones o deploy a producción, `curl ... | bash` o enviar algo fuera de la computadora.
