@@ -54,7 +54,7 @@ function Register-Proyecto {
     if (Test-Path $ficha) {
         $texto = Read-Texto $ficha
         $antes = $texto
-        foreach ($k in 'estado', 'prioridad', 'area', 'descripcion', 'actualizado', 'repositorio') {
+        foreach ($k in 'estado', 'prioridad', 'area', 'descripcion', 'actualizado', 'repositorio', 'completado') {
             if ($datos.ContainsKey($k) -and $datos[$k]) { $texto = Set-Propiedad $texto $k $datos[$k] }
         }
         if ($texto -ne $antes) { Write-Texto $ficha $texto; return 'actualizada' }
@@ -84,6 +84,7 @@ inicio: $hoy
 actualizado: $hoy
 ruta: "$rutaSlash"
 repositorio: $($datos.repositorio)
+completado: $($datos.completado)
 tags: [proyecto]
 ---
 # $Nombre

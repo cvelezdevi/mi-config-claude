@@ -5,6 +5,7 @@ estado: idea
 prioridad: media
 area: desarrollo
 descripcion: Describe el proyecto en una frase
+completado: 0
 inicio: {{FECHA}}
 actualizado: {{FECHA}}
 repositorio:
@@ -13,24 +14,20 @@ repositorio:
 
 > Describe el proyecto en una frase.
 
-## 🗺️ Mapa del proyecto
-- [[Mapa.canvas|Mapa visual]]
-- [[01-Vision]] — por qué existe y para quién
-- [[02-Requisitos]] — qué debe hacer
-- [[03-Arquitectura]] — cómo está construido
-- [[04-Diseno-UX-UI]] — cómo se ve y se usa
-- [[05-Datos-y-API]] — qué datos maneja
-- [[06-Roadmap]] — qué sigue
-- [[07-Riesgos]] — qué puede salir mal
-- [[Bitacora]] — qué se ha hecho
+**Cerebro completado: 0 %** — lo que falta está en [[Preguntas]]. En Claude escribe *completa el proyecto*.
+
+## 🗺️ Mapa
+- [[Mapa.canvas|Mapa visual]] · [[Preguntas]] · [[PLAN]] · [[Bitacora]]
+- **Producto:** [[producto/vision|Visión]] · [[producto/prd|Requisitos (PRD)]]
+- **Diseño:** [[diseno/flujos-ux|Flujos y pantallas]]
+- **Técnico:** [[tecnico/arquitectura|Arquitectura]]
+- **Gestión:** [[gestion/roadmap|Roadmap]]
+- **Decisiones:** [[decisiones/0001-inicio-del-proyecto|0001 Inicio]]
 
 ## 📍 Estado actual
 Qué funciona hoy y qué no.
 
 ## ➡️ Siguientes 3 pasos
+- [ ] Responder las preguntas de la fase 1 (*completa el proyecto*)
 - [ ] 
 - [ ] 
-- [ ] 
-
-## 🧭 Decisiones recientes
-- [[decisiones/0001-inicio-del-proyecto|0001 Inicio del proyecto]]

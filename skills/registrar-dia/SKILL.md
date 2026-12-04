@@ -15,6 +15,9 @@ Saca: qué se hizo, qué se decidió, qué falló o bloquea, y qué sigue.
 - `docs/Bitacora.md`: añade al final `- AAAA-MM-DD: <resumen en 1-3 líneas>`.
 - `docs/00-Inicio.md`: actualiza `actualizado:`, la sección **Estado actual** y **Siguientes 3 pasos**.
 - Cada decisión importante tomada hoy → nota nueva en `docs/decisiones/NNNN-titulo.md` (copia `0000-plantilla.md`, número siguiente).
+- `docs/PLAN.md`: marca las casillas terminadas; si la tarea acabó, pasa el resumen a la bitácora y deja el plan en "Ninguna en curso".
+- Si hoy cambió código de forma importante y los docs no lo reflejan, usa el agente `documentador`.
+- Si Claude cometió hoy un error que se repetirá, propone una línea para "Trampas conocidas" de `CLAUDE.md` (con su porqué).
 
 ## 3. Nota diaria central
 Archivo `segundo-cerebro/06-Diario/AAAA-MM-DD.md` (créalo con la plantilla `99-Plantillas/Diario.md` si no existe).

@@ -21,5 +21,5 @@ $resultados | Format-Table -AutoSize
 $sinDocs = @($resultados | Where-Object { $_.Docs -eq 'no' })
 if ($sinDocs.Count) {
     Write-Host "Sin docs/: $($sinDocs.Proyecto -join ', ')" -ForegroundColor Yellow
-    Write-Host "Para agregarles la estructura: .\mi-config-claude\nuevo-proyecto.ps1 -Nombre <nombre>"
+    Write-Host "Para darles el formato: doble clic en 'Adaptar proyecto.cmd' de la carpeta de proyectos."
 }

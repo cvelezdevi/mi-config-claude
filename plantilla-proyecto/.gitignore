@@ -3,6 +3,10 @@ docs/.obsidian/workspace.json
 docs/.obsidian/workspace-mobile.json
 docs/.trash/
 
+# Ajustes personales de Claude (solo esta PC)
+CLAUDE.local.md
+.claude/settings.local.json
+
 # Secretos
 .env
 .env.*

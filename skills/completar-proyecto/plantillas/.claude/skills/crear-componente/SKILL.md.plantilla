@@ -1,0 +1,15 @@
+---
+name: crear-componente
+description: Crea un componente de interfaz de {{NOMBRE}} siguiendo su sistema de diseño y los componentes existentes. Úsala cuando pidan un componente, botón, tarjeta, formulario o pantalla nueva.
+---
+
+# Crear componente
+
+1. Lee `docs/diseno/design-system.md` (tokens y reglas) y `docs/diseno/voz-y-tono.md` si existe.
+2. Busca un componente parecido en el código y copia su estructura, nombres y forma de exportar.
+3. Usa solo los tokens del sistema de diseño: nada de colores, tamaños o sombras sueltos.
+4. Incluye todos los estados: normal, hover, foco visible, deshabilitado, cargando, vacío y error.
+5. Accesible: etiquetas, rol correcto, navegación con teclado y contraste.
+6. Carpeta de componentes:
+7. Verifica con los comandos de `CLAUDE.md` y, si hay navegador, con una captura.
+8. Si el componente es nuevo en el sistema, agrégalo a la tabla de componentes de `design-system.md`.

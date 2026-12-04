@@ -8,11 +8,15 @@ echo.
 set /p NOMBRE=Nombre del proyecto: 
 if "%NOMBRE%"=="" goto fin
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0mi-config-claude\nuevo-proyecto.ps1" -Nombre "%NOMBRE%"
-if exist "%~dp0%NOMBRE%" start "" explorer "%~dp0%NOMBRE%"
+if not exist "%~dp0%NOMBRE%\docs\00-Inicio.md" goto fin
+<nul set /p "=completa el proyecto" | clip
+start "" explorer "%~dp0%NOMBRE%"
 echo.
-echo  AHORA: abre la app Claude, pestana Code, nueva sesion, elige la carpeta
-echo  %~dp0%NOMBRE%
-echo  y escribe: tengo una idea: ...
+echo  AHORA:
+echo   1. Abre la app Claude, pestana Code, nueva sesion.
+echo   2. Elige la carpeta: %~dp0%NOMBRE%
+echo   3. Pega con Ctrl+V (ya copie "completa el proyecto") y pulsa Enter.
+echo      Claude te hace las preguntas con opciones y llena todo.
 :fin
 echo.
 pause

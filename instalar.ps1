@@ -1,5 +1,5 @@
 # instalar.ps1 - deja Claude Code configurado en esta PC
-#   1. Mis skills propias        -> ~/.claude/skills
+#   1. Mis skills propias        -> ~/.claude/skills   y mis agentes -> ~/.claude/agents
 #   2. Mis instrucciones (CLAUDE.md global y de la carpeta de proyectos)
 #   3. Skills de negocio revisadas (marketing, estrategia, mentor)
 #   4. Skills de diseno de terceros (con npx)
@@ -26,6 +26,14 @@ foreach ($s in Get-ChildItem (Join-Path $PSScriptRoot 'skills') -Directory) {
     if (Test-Path $d) { Remove-Item -Recurse -Force $d }
     Copy-Item -Recurse $s.FullName $d
     Write-Host "  $($s.Name)"
+}
+
+# Mis agentes (subagentes globales: documentador, qa-tester, ui-reviewer)
+$destAgentes = Join-Path $claudeHome 'agents'
+New-Item -ItemType Directory -Force $destAgentes | Out-Null
+foreach ($a in Get-ChildItem (Join-Path $PSScriptRoot 'agentes') -Filter *.md) {
+    Copy-Item $a.FullName (Join-Path $destAgentes $a.Name) -Force
+    Write-Host "  agente: $($a.BaseName)"
 }
 
 # --- 2. Instrucciones (con copia de seguridad si ya habia otras) ---------------

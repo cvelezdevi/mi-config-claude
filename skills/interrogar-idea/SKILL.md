@@ -1,28 +1,29 @@
 ---
 name: interrogar-idea
-description: Entrevista al usuario, una pregunta a la vez, antes de construir algo no trivial o cuando comparte una idea, producto o funcionalidad nueva. Aclara problema, cliente, alcance y criterios de éxito, cuestiona los supuestos débiles y guarda el resultado en docs/01-Vision.md y docs/02-Requisitos.md. Úsala cuando digan "tengo una idea", "quiero hacer", "interrógame", "cuestiona mi idea" o antes de planificar un MVP.
+description: Cuestiona a fondo una idea de negocio, producto o funcionalidad, una pregunta a la vez, como abogado del diablo, antes de invertir tiempo. Aclara problema, cliente, valor, negocio y alcance, ataca los supuestos débiles y da un veredicto honesto. Úsala cuando digan "tengo una idea", "cuestiona mi idea", "interrógame", "¿vale la pena?", o antes de planificar una funcionalidad grande.
 ---
 
 # Interrogar idea
 
 Objetivo: que nadie escriba código hasta que la idea esté clara y haya sobrevivido a preguntas duras.
 
+## Dónde guardar
+- **Dentro de un proyecto** (hay `docs/Preguntas.md`): las respuestas son las preguntas P01–P10 de la fase 1.
+  Guarda en `docs/producto/vision.md` y `docs/producto/prd.md`, y marca cada pregunta en `docs/Preguntas.md`
+  como lo hace la skill `completar-proyecto`.
+- **Idea sin proyecto:** guárdala en `C:\Users\HP\Documents\Proyectos César\segundo-cerebro\02-Ideas\<titulo>.md`
+  con la plantilla `99-Plantillas/Idea.md`.
+- **Funcionalidad nueva de un proyecto existente:** guarda el resultado en `docs/producto/prd.md` (MVP o nueva sección).
+
 ## Cómo hacerlo
-1. Lee primero lo que ya exista: `docs/00-Inicio.md`, `docs/01-Vision.md`, `docs/02-Requisitos.md`. No preguntes lo que ya está respondido.
-2. Haz **una sola pregunta por mensaje**, la más importante que falte. Ofrece 2-4 opciones cuando ayude, con tu recomendación primero.
-3. Recorre en este orden y salta lo que ya esté claro:
-   - Problema: ¿quién sufre qué, y cómo lo resuelve hoy?
-   - Cliente: ¿quién paga y quién usa? ¿son la misma persona?
-   - Valor: ¿por qué te elegirían frente a la alternativa?
-   - Negocio: ¿cómo gana dinero? ¿cuánto vale para el cliente?
-   - Alcance del MVP: ¿qué es lo mínimo que demuestra valor? ¿qué queda fuera?
-   - Éxito: ¿qué número dirá que funcionó, y en cuánto tiempo?
-   - Riesgos: ¿cuál es el supuesto que, si es falso, mata la idea?
-4. Cuando una respuesta sea vaga o optimista, repregunta con un caso concreto ("¿quién exactamente? dame un nombre o un perfil").
-5. Al final haz de abogado del diablo: la objeción más fuerte, cómo comprobarla en menos de una hora y tu veredicto honesto (seguir, ajustar o descartar).
+1. Lee lo que ya exista y no preguntes lo ya respondido.
+2. Una pregunta por mensaje (o la herramienta de preguntas con opciones), la más importante que falte, con tu recomendación primero.
+3. Orden: problema → cliente (quién paga, quién usa) → alternativa actual → valor → negocio → alcance mínimo → éxito medible → supuesto que mata la idea.
+4. Respuesta vaga u optimista → repregunta con un caso concreto.
+5. Abogado del diablo al final: la objeción más fuerte, cómo comprobarla en menos de una hora, y veredicto honesto (seguir, ajustar o descartar).
+   Para decisiones grandes también puedes usar las skills `challenge` o `stress-test` si están instaladas.
 
 ## Al terminar
-- Escribe lo acordado en `docs/01-Vision.md` y `docs/02-Requisitos.md` (y riesgos en `docs/07-Riesgos.md`).
-- Actualiza `descripcion` y `estado` en `docs/00-Inicio.md`.
-- Si no existe `docs/`, propone crearlo con `nuevo-proyecto.ps1` (ver CLAUDE.md global).
-- No empieces a programar: termina proponiendo el siguiente paso (plan del MVP).
+- Guarda el veredicto en la sección **Abogado del diablo** de `docs/producto/vision.md` (o en la nota de la idea).
+- Si la idea sobrevive y no tiene proyecto: propone crearlo (doble clic en `Nuevo proyecto.cmd` o `nuevo-proyecto.ps1`).
+- No empieces a programar: propone el siguiente paso.

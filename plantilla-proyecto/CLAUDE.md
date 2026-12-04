@@ -1,40 +1,36 @@
-# {{NOMBRE}} — instrucciones para Claude
+# {{NOMBRE}}
 
-Responde en español. Antes de trabajar en este proyecto, lee `docs/00-Inicio.md`.
+Qué es en una frase y stack principal con versiones. (Lo completa Claude.)
 
-## La documentación es el cerebro del proyecto
-Toda la información vive en `docs/` (se abre como bóveda de Obsidian):
+## Contexto: qué leer y cuándo
+Al empezar, lee solo `docs/00-Inicio.md` (estado y siguientes pasos). El resto, cuando la tarea lo pida:
 
-| Archivo | Contenido |
+| Si la tarea es de… | Lee |
 |---|---|
-| `docs/00-Inicio.md` | Resumen, estado actual y siguientes pasos |
-| `docs/01-Vision.md` | Problema, cliente, propuesta de valor, modelo de negocio |
-| `docs/02-Requisitos.md` | Usuarios, historias, alcance del MVP |
-| `docs/03-Arquitectura.md` | Stack, componentes, diagramas, despliegue |
-| `docs/04-Diseno-UX-UI.md` | Flujos, pantallas, sistema de diseño |
-| `docs/05-Datos-y-API.md` | Entidades, base de datos, endpoints |
-| `docs/06-Roadmap.md` | Fases y tareas |
-| `docs/07-Riesgos.md` | Riesgos, supuestos y preguntas abiertas |
-| `docs/decisiones/` | Una nota por decisión importante (ADR) |
-| `docs/Bitacora.md` | Registro de avances por fecha |
-| `docs/Mapa.canvas` | Mapa visual del proyecto |
+| Producto, alcance, prioridades | `docs/producto/vision.md`, `docs/producto/prd.md` |
+| Pantallas, UI, estilos, textos | `docs/diseno/flujos-ux.md` |
+| Código, estructura, datos, API | `docs/tecnico/arquitectura.md` |
+| Qué sigue, plan en curso | `docs/gestion/roadmap.md`, `docs/PLAN.md` |
+| Por qué algo es así | `docs/decisiones/` |
+| Lo que falta por definir | `docs/Preguntas.md` (skill `completar-proyecto`) |
 
-## Reglas
-- Si cambias el código de forma importante, actualiza el documento que corresponda.
-- Cada decisión de arquitectura, stack o negocio → nueva nota en `docs/decisiones/` (copia `0000-plantilla.md`).
-- Al terminar una sesión de trabajo, añade una línea a `docs/Bitacora.md` y actualiza el estado en `docs/00-Inicio.md`.
-- Mantén las propiedades (`estado`, `prioridad`, `area`) de `docs/00-Inicio.md` al día: el segundo cerebro central las lee.
-- Usa diagramas Mermaid para arquitectura y datos.
-- Documenta solo lo que no se deduce leyendo el código (negocio, decisiones, acuerdos). Las reglas generales están en el `CLAUDE.md` de `Proyectos César`.
+## Comandos
+```bash
+# instalar:
+# ejecutar en local:
+# tests:
+# lint y formato:
+# build:
+```
 
-## Cómo verificar
-Comandos que prueban que un cambio funciona. Complétalos en cuanto exista el código:
-- Instalar dependencias: 
-- Ejecutar en local: 
-- Tests: 
-- Lint / formato: 
-- Build: 
+## Mapa del código
+Carpetas principales y su responsabilidad (cuando exista código).
 
-## Reglas propias de este proyecto
-Reglas de negocio, convenciones o restricciones que Claude no puede deducir del código.
-- 
+## Trampas conocidas
+Solo cuando Claude se equivoque de verdad. Cada regla con su porqué y qué hacer en su lugar.
+
+## Mantener el cerebro
+- Cambio importante de código → actualiza el doc de `docs/` que corresponda (o usa el agente `documentador`).
+- Decisión de stack, arquitectura o negocio → nueva nota en `docs/decisiones/`.
+- Tarea grande → plan por fases con casillas en `docs/PLAN.md`; entre fases se puede usar `/clear`.
+- Si descubres que algo de este archivo es falso o falta, propón la corrección.

@@ -52,5 +52,5 @@ else          { Write-Host "Proyecto creado: $destino" -ForegroundColor Green }
 Write-Host "  Archivos de la plantilla agregados: $creados (ya existian: $omitidos)"
 Write-Host "  Ficha en el segundo cerebro: $ficha"
 Write-Host ""
-Write-Host "Siguiente paso: abre la carpeta en Claude y pide 'completa la vision y requisitos en docs/'."
+Write-Host "Siguiente paso: abre la carpeta en Claude y escribe 'completa el proyecto' (o 'adapta este proyecto' si ya tenia codigo)."
 Write-Host "Para verlo visualmente: en Obsidian, 'Open folder as vault' -> $destino\docs"

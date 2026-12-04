@@ -80,23 +80,21 @@ Crea `Proyectos César\mi-app` con:
 
 ```
 mi-app/
-├── CLAUDE.md            ← Claude lo lee solo: cómo trabajar en este proyecto
-├── .gitignore
-└── docs/                ← cerebro del proyecto (ábrelo como bóveda en Obsidian)
-    ├── 00-Inicio.md     ← resumen, estado, próximos pasos
-    ├── 01-Vision.md     ← problema, cliente, modelo de negocio
-    ├── 02-Requisitos.md ← usuarios, historias, MVP
-    ├── 03-Arquitectura.md
-    ├── 04-Diseno-UX-UI.md
-    ├── 05-Datos-y-API.md
-    ├── 06-Roadmap.md
-    ├── 07-Riesgos.md
-    ├── Bitacora.md
-    ├── Mapa.canvas      ← mapa visual del proyecto
-    └── decisiones/      ← una nota por decisión
+├── CLAUDE.md · CLAUDE.local.md · README.md · .gitignore
+├── .claude/settings.json      ← impide leer .env y llaves
+└── docs/                      ← segundo cerebro del proyecto (bóveda de Obsidian)
+    ├── 00-Inicio.md · Preguntas.md · PLAN.md · Bitacora.md · Mapa.canvas
+    ├── producto/  vision.md · prd.md
+    ├── diseno/    flujos-ux.md
+    ├── tecnico/   arquitectura.md
+    ├── gestion/   roadmap.md
+    └── decisiones/
 ```
 
-Y registra su ficha en `segundo-cerebro` (tablero, mapa general e inicio).
+Los documentos avanzados (design system, modelo de datos, API, seguridad, deploy, métricas…) los crea
+la skill `completar-proyecto` cuando hacen falta, desde `skills/completar-proyecto/plantillas/`. Detalle en `GUIA.md`.
+
+Y registra su ficha en `segundo-cerebro` (tablero con % completado, mapa general e inicio).
 Si la carpeta ya existe, solo agrega lo que falte: nunca sobrescribe.
 
 Opciones: `-Area negocio|diseno|desarrollo|marketing|herramientas`, `-SinGit`.

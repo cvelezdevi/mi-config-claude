@@ -9,7 +9,8 @@ fecha: {{FECHA}}
 Se crea {{NOMBRE}} en `{{RUTA}}`.
 
 ## Decisión
-Documentar todo el proyecto en `docs/` con la estructura estándar de mis proyectos.
+Documentar el proyecto en `docs/` con la estructura estándar por niveles: lo esencial desde el inicio,
+y los documentos avanzados (datos, API, seguridad, diseño detallado…) cuando el proyecto los necesite.
 
 ## Consecuencias
-Claude y yo tenemos el mismo mapa del proyecto. Hay que mantener los documentos al día.
+Claude y yo compartimos el mismo mapa del proyecto con poco contexto. Hay que mantener los documentos al día.

@@ -1,0 +1,14 @@
+---
+name: crear-endpoint
+description: Crea un endpoint o acción de servidor de {{NOMBRE}} siguiendo su arquitectura, validación y permisos. Úsala cuando pidan una ruta de API, endpoint, acción de servidor o webhook nuevo.
+---
+
+# Crear endpoint
+
+1. Lee `docs/tecnico/api.md` y `docs/tecnico/modelo-datos.md`.
+2. Copia la estructura del endpoint más parecido que ya exista.
+3. Valida la entrada en el servidor antes de usarla.
+4. Comprueba permisos en el servidor (según los roles de `docs/tecnico/arquitectura.md`).
+5. Usa el formato de errores del proyecto.
+6. Escribe el test junto al endpoint y córrelo.
+7. Agrega la fila del endpoint a `docs/tecnico/api.md`.
