@@ -1,6 +1,7 @@
 # instalar.ps1 - instala mis skills de diseno de terceros para Claude Code
 # Uso (desde cualquier carpeta):
-#   powershell -ExecutionPolicy Bypass -File "$HOME\mi-config-claude\instalar.ps1"
+#   powershell -ExecutionPolicy Bypass -File .\mi-config-claude\instalar.ps1
+#   (desde la carpeta de proyectos: Documents\Proyectos Cesar con tilde)
 #
 # Los plugins oficiales (Frontend Design, Design, Figma, feature-dev, etc.)
 # ya estan en tu cuenta de Claude: no hace falta instalarlos aqui.

@@ -1,6 +1,8 @@
 # nuevo-juego.ps1 - crea un proyecto de juego nuevo con Claude Code Game Studios
-# Uso:
-#   powershell -ExecutionPolicy Bypass -File "$HOME\mi-config-claude\nuevo-juego.ps1" -Nombre mi-juego
+# Uso (desde la carpeta de proyectos, Documents\Proyectos Cesar con tilde):
+#   powershell -ExecutionPolicy Bypass -File .\mi-config-claude\nuevo-juego.ps1 -Nombre mi-juego
+#
+# El juego se crea junto a este repositorio, en la misma carpeta de proyectos.
 #
 # Game Studios es una PLANTILLA por proyecto (49 agentes, 75 skills, 15 hooks):
 # cada juego es una copia propia. No se instala de forma global.
@@ -8,7 +10,8 @@
 
 param(
     [Parameter(Mandatory = $true)][string]$Nombre,
-    [string]$Carpeta = "$HOME\Juegos"
+    # Por defecto: la carpeta que contiene a mi-config-claude (tu carpeta de proyectos)
+    [string]$Carpeta = (Split-Path $PSScriptRoot -Parent)
 )
 
 foreach ($req in 'git', 'python') {
