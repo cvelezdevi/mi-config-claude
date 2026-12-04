@@ -25,3 +25,16 @@ Toda la información vive en `docs/` (se abre como bóveda de Obsidian):
 - Al terminar una sesión de trabajo, añade una línea a `docs/Bitacora.md` y actualiza el estado en `docs/00-Inicio.md`.
 - Mantén las propiedades (`estado`, `prioridad`, `area`) de `docs/00-Inicio.md` al día: el segundo cerebro central las lee.
 - Usa diagramas Mermaid para arquitectura y datos.
+- Documenta solo lo que no se deduce leyendo el código (negocio, decisiones, acuerdos). Las reglas generales están en el `CLAUDE.md` de `Proyectos César`.
+
+## Cómo verificar
+Comandos que prueban que un cambio funciona. Complétalos en cuanto exista el código:
+- Instalar dependencias: 
+- Ejecutar en local: 
+- Tests: 
+- Lint / formato: 
+- Build: 
+
+## Reglas propias de este proyecto
+Reglas de negocio, convenciones o restricciones que Claude no puede deducir del código.
+- 
