@@ -13,6 +13,7 @@ Al empezar, lee solo `docs/00-Inicio.md` (estado y siguientes pasos). El resto, 
 | Qué sigue, plan en curso | `docs/gestion/roadmap.md`, `docs/PLAN.md` |
 | Por qué algo es así | `docs/decisiones/` |
 | Lo que falta por definir | `docs/Preguntas.md` (skill `completar-proyecto`) |
+| Una funcionalidad concreta | `docs/producto/funcionalidades/NNNN-*.md` (skill `nueva-funcionalidad`) |
 
 ## Comandos
 ```bash

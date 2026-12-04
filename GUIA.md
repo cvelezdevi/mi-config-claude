@@ -1,6 +1,7 @@
 # Guía de trabajo — Claude + Segundo Cerebro
 
-Lo rápido está en `lanzadores/EMPEZAR-AQUI.md` (se copia a la carpeta de proyectos). Aquí está el detalle.
+Lo rápido está en `lanzadores/EMPEZAR-AQUI.md` y el día a día en `lanzadores/MI-FLUJO.md` (ambos se copian a la carpeta
+de proyectos). Qué hace Claude según lo que pidas: tabla "Qué pide César" de `claude/CLAUDE-raiz.md`. Aquí está el detalle.
 
 ```
 Proyectos César
@@ -68,6 +69,9 @@ Proyectos César
 |---|---|---|
 | `completar-proyecto` | skill | Hace las preguntas por fases y crea los documentos avanzados |
 | `adaptar-proyecto` | skill | Proyecto existente: analiza el código, rellena y luego pregunta |
+| `nueva-funcionalidad` | skill | Cualquier "agrega / quiero que la app…": spec, estados, datos, plan, construir, verificar, documentar |
+| `preparar-lanzamiento` | skill | Antes de publicar: checklist, `/security-review`, deploy, métricas, informe con bloqueadores |
+| `proyecciones-financieras` | skill | Modelo financiero en Excel: 3 escenarios, unit economics, runway, alertas |
 | `interrogar-idea` | skill | Cuestionar una idea como abogado del diablo |
 | `registrar-dia` | skill | `/registrar-dia` al cerrar |
 | `revisar-boveda` | skill | `/revisar-boveda` cada semana |

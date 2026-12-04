@@ -69,8 +69,12 @@ y añade una fila en la tabla "Contexto" de `CLAUDE.md`.
   `docs/producto/vision.md#Abogado del diablo`. Cambia `estado:` a `activo` si César decide seguir. Propón: *¿seguimos con diseño?*
 - **Fase 2:** crea `design-system.md` con dirección visual concreta (puedes apoyarte en las skills `impeccable`, `ui-ux-pro-max`
   o `design-taste-frontend`, o en Figma si hay enlace). Propón: *¿seguimos con lo técnico?*
-- **Fase 3:** registra el stack en `docs/decisiones/` y propón el plan del MVP en `docs/PLAN.md` (por fases, con casillas). No programes sin aprobación.
-- **Fase 4:** propón el plan de lanzamiento (skill `launch` si está instalada).
+- **Fase 3:** registra el stack en `docs/decisiones/`; busca con `find-skills` las de buenas prácticas de ese stack y propón
+  instalar 1-3 (revisando sus scripts); crea `.claude/rules/convenciones.md`; pon los comandos reales en el `CLAUDE.md`.
+  Propón el plan del MVP en `docs/PLAN.md` (por fases, con casillas), con cada funcionalidad como spec de `nueva-funcionalidad`.
+  No programes sin aprobación.
+- **Fase 4:** usa `preparar-lanzamiento` (checklist, `/security-review`, deploy, métricas) y la skill `launch` para el plan de marketing.
+  Si hay modelo de pago o inversión, ofrece `proyecciones-financieras`.
 
 ## 6. Responder
 Al final de cada sesión de preguntas, en 3 líneas: **Cerebro al X %**, qué se completó y cuál es la siguiente fase o paso.

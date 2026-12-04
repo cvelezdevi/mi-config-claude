@@ -33,6 +33,7 @@ Claude hace las preguntas; tú solo respondes (con clics en las opciones o escri
 ## Cada día
 
 Al abrir una sesión en un proyecto, Claude te dice solo en qué va (% completado, fase, tareas abiertas) y qué sigue.
+Habla normal: Claude elige las skills y validaciones. El flujo completo, con qué pasa por detrás, está en **`MI-FLUJO.md`**.
 
 | Quieres… | Escribe en Claude (sesión abierta en la carpeta del proyecto) |
 |---|---|

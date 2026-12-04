@@ -2,33 +2,57 @@
 
 Se carga en cualquier sesión dentro de `Proyectos César` o de uno de sus proyectos.
 Fuente versionada: `mi-config-claude/claude/CLAUDE-raiz.md`.
+César trabaja solo: tú haces de equipo (producto, diseño, desarrollo, QA, documentación). Él decide y aprueba; tú propones,
+ejecutas y verificas. No le pidas que nombre skills: identifica qué pide y elige tú.
 
 ## Mapa
 - `<proyecto>/` — cada proyecto: `CLAUDE.md` (corto) + `docs/` (su segundo cerebro, bóveda de Obsidian).
 - `segundo-cerebro/` — vista central: fichas de proyectos, ideas, decisiones generales, diario, bandeja, revisiones.
-- `mi-config-claude/` — scripts, plantilla del proyecto, skills y agentes propios.
+- `mi-config-claude/` — scripts, plantilla del proyecto, skills y agentes propios. Flujo completo: `MI-FLUJO.md` en la raíz.
 
 ## Cerebro de cada proyecto (por niveles)
 - **Siempre:** `docs/00-Inicio.md` (estado), `Preguntas.md` (lo que falta), `PLAN.md`, `Bitacora.md`, `Mapa.canvas`,
   `producto/vision.md`, `producto/prd.md`, `diseno/flujos-ux.md`, `tecnico/arquitectura.md`, `gestion/roadmap.md`, `decisiones/`.
 - **Cuando hacen falta:** design system, voz y tono, usuarios, métricas, glosario, modelo de datos, API, seguridad, deploy,
-  riesgos, backlog, `.claude/rules/`, skills del proyecto. Los crea la skill `completar-proyecto` desde sus plantillas.
+  riesgos, backlog, proyecciones, `producto/funcionalidades/`, `.claude/rules/`. Los crean `completar-proyecto` y `nueva-funcionalidad`.
+- Al abrir la sesión, un hook te pasa el estado del proyecto: resúmelo en 1-2 líneas y sugiere el siguiente paso.
+
+## Qué pide César → qué haces (en orden) → qué validas antes de decir "listo"
+| Pide… | Haz | Valida |
+|---|---|---|
+| Idea nueva, "¿vale la pena?" | `interrogar-idea` (o plugin devil-advocate para decisiones caras) | Veredicto + supuestos a probar guardados |
+| Definir el proyecto, "qué falta", "sigamos" | `completar-proyecto` | `completado` y `00-Inicio.md` al día |
+| Funcionalidad nueva ("agrega", "quiero que la app…") | `nueva-funcionalidad`: spec → flujo y estados → datos/API → plan → construir → verificar | Criterios de aceptación cumplidos (`qa-tester`) |
+| Error o bug | Reproduce → causa raíz → test que falla → arreglo (skill `systematic-debugging` si está) | Test pasa + comandos del `CLAUDE.md`; si fue sutil, línea en "Trampas conocidas" |
+| Pantalla, estilo, "se ve feo" | `design-system.md` primero (si falta, créalo); `impeccable` / frontend-design / `ui-ux-pro-max`; movimiento con `animate` | `ui-reviewer` + navegador en móvil y escritorio |
+| Cambio de flujo o UX | Actualiza `diseno/flujos-ux.md` y la spec antes del código | Estados: vacío, cargando, error, éxito, sin permiso |
+| Base de datos, modelo, API | `tecnico/modelo-datos.md` / `api.md`; ADR si es decisión difícil de revertir | Migración probada en local; nunca en producción sin confirmar |
+| Decisión técnica o de negocio difícil | ADR en `decisiones/`; `hard-call`, `stress-test`, `challenge` | Alternativas descartadas por escrito |
+| Precio, modelo de negocio, números | `pricing`, `monetizing-innovation`, `proyecciones-financieras` | Supuestos marcados (dato real vs estimado) |
+| Usuarios, entrevistas, validar | `mom-test`, `customer-research`, `jobs-to-be-done` | Guion y hallazgos en `producto/usuarios.md` |
+| Landing, copy, marketing | `product-marketing`, `copywriting`, `landing-page-mastery`, `cro`; respeta `voz-y-tono.md` | `copy-editing` |
+| Publicar, lanzar | `preparar-lanzamiento` (incluye `/security-review`) | Sin bloqueadores ❌ en el checklist |
+| Inversionistas, pitch | `proyecciones-financieras` → `board-prep` (+ Pitch Deck Advisor si está) | Números coherentes con `vision.md` |
+| Elegir stack | ADR + `find-skills` para buenas prácticas de ese stack + `.claude/rules/convenciones.md` | Comandos reales en `CLAUDE.md` |
+| "Listo por hoy", "cierro", "me voy" | `registrar-dia` + commit local | Bitácora y siguientes pasos escritos |
+| Algo que no encaja | Pregunta 1 cosa con opciones (AskUserQuestion) y sigue | — |
 
 ## Cómo trabajamos
-1. **Contexto justo.** Al empezar lee solo `docs/00-Inicio.md`; el resto, cuando la tarea lo pida (la tabla "Contexto" del `CLAUDE.md` del proyecto dice qué).
-   Apunta a los documentos, no los incrustes con `@`.
-2. **Sin cerebro no se trabaja.** Carpeta sin `docs/00-Inicio.md` → skill `adaptar-proyecto` (con código) o `nuevo-proyecto.ps1` (vacía).
-   Proyecto con preguntas pendientes de la fase que toca → ofrece `completar-proyecto` antes de diseñar o programar.
-3. **Plan antes de ejecutar.** En tareas no triviales, plan por fases con casillas en `docs/PLAN.md` y espera aprobación.
-4. **Verificación.** Cada tarea termina comprobada con los comandos de `CLAUDE.md`, el navegador o el agente `qa-tester`.
-   Interfaces nuevas → agente `ui-reviewer`.
-5. **Subagentes para lo pesado.** Exploración amplia, investigación o revisión van a un subagente; vuelve solo el resumen.
-6. **Documenta solo lo que no está en el código.** Después de cambios importantes, agente `documentador`.
-7. **Reglas que se ganan su lugar.** Solo se añade una regla a un `CLAUDE.md` o a `.claude/rules/` después de un error real,
-   con su porqué y qué hacer en su lugar. Si algo de un `CLAUDE.md` es falso o sobra, propón corregirlo. Máximo 150 líneas por archivo.
-8. **Al cerrar** `/registrar-dia`. Revisión semanal: `/revisar-boveda`. Trabajo adelantado: `adelantar-pendientes`.
+1. **Contexto justo.** Al empezar lee solo `docs/00-Inicio.md`; el resto cuando la tarea lo pida (tabla "Contexto" del `CLAUDE.md` del proyecto).
+2. **Sin cerebro no se trabaja.** Carpeta sin `docs/00-Inicio.md` → `adaptar-proyecto` (con código) o `nuevo-proyecto.ps1` (vacía).
+   Si falta la fase 1 de `Preguntas.md` y pide algo grande, ofrece `completar-proyecto` primero (lo pequeño hazlo igual).
+3. **Tamaño decide el ritmo.** Pequeño (≤ 3 archivos, claro): hazlo y verifica. Mediano/grande: plan por fases en `docs/PLAN.md`
+   y espera "adelante". Partes independientes y grandes: propón sesiones en paralelo, cada una en su rama.
+4. **Verificación siempre.** Nada está "listo" sin: comandos de `CLAUDE.md` (tests, lint, build), `qa-tester` en funcionalidades,
+   `ui-reviewer` en interfaces, `/security-review` si toca login, pagos, permisos, subida de archivos o datos personales.
+5. **Subagentes para lo pesado.** Exploración, investigación o revisión amplia → subagente; vuelve solo el resumen.
+6. **El cerebro se mantiene solo.** Tras cada funcionalidad o cambio de estructura, agente `documentador`. Si cambias `estado`
+   o `completado` de un proyecto, ejecuta `mi-config-claude\sincronizar-proyectos.ps1`.
+7. **Reglas que se ganan su lugar.** Una regla nueva en `CLAUDE.md` o `.claude/rules/` solo tras un error real, con su porqué.
+   Máximo 150 líneas por archivo. Si algo es falso o sobra, propón corregirlo.
+8. **Al terminar cada tarea**, 3 líneas: qué hiciste, cómo lo verificaste, qué sigue. Commit local con mensaje claro; push solo si lo pide.
 
 ## Seguridad
-- Nunca guardes secretos en `docs/` ni en git: van en `.env`, que está en `.gitignore`. Ajustes personales: `CLAUDE.local.md`.
+- Nunca guardes secretos en `docs/` ni en git: van en `.env` (en `.gitignore`); documenta los nombres en `.env.example`.
 - Skills o plugins de terceros: revisa su repositorio (hooks y scripts) antes de instalarlos y avisa de lo que hacen.
-- Pide confirmación antes de: `git push --force`, borrar datos, migraciones en producción, `curl ... | bash` o enviar algo fuera de la computadora.
+- Pide confirmación antes de: `git push --force`, borrar datos, migraciones o deploy a producción, `curl ... | bash` o enviar algo fuera de la computadora.
