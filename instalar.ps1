@@ -1,7 +1,8 @@
 # instalar.ps1 - deja Claude Code configurado en esta PC
 #   1. Mis skills propias        -> ~/.claude/skills
 #   2. Mis instrucciones (CLAUDE.md global y de la carpeta de proyectos)
-#   3. Skills de diseno de terceros (con npx)
+#   3. Skills de negocio revisadas (marketing, estrategia, mentor)
+#   4. Skills de diseno de terceros (con npx)
 #
 # Uso (desde la carpeta de proyectos, Documents\Proyectos Cesar con tilde):
 #   powershell -ExecutionPolicy Bypass -File .\mi-config-claude\instalar.ps1
@@ -42,10 +43,52 @@ foreach ($c in $copias) {
     Write-Host "  $($c.Hacia)"
 }
 
+# Accesos directos de doble clic y la guia EMPEZAR-AQUI en la carpeta de proyectos
+foreach ($l in Get-ChildItem (Join-Path $PSScriptRoot 'lanzadores') -File) {
+    Copy-Item $l.FullName (Join-Path $raiz $l.Name) -Force
+    Write-Host "  $(Join-Path $raiz $l.Name)"
+}
+
 if ($SoloPropias) { Write-Host "Listo (solo configuracion propia)." -ForegroundColor Green; exit 0 }
 
-# --- 3. Skills de terceros ----------------------------------------------------
-Write-Host "=== Skills de terceros ===" -ForegroundColor Cyan
+# --- 3. Skills de negocio (revisadas y fijadas a una version concreta) ---------
+# Revisadas el 2026-12-04 (articulo de Snyk "top 8 Claude skills para fundadores").
+# Para actualizar una: revisa los cambios en GitHub y cambia su Sha.
+Write-Host "=== Skills de negocio ===" -ForegroundColor Cyan
+$negocio = @(
+    @{ Repo = 'coreyhaines31/marketingskills'; Sha = '68882ca594fc09dccb6385118df4b06ded66a26e'; Base = 'skills'
+       Skills = 'copywriting','copy-editing','cro','pricing','launch','marketing-plan','customer-research','competitors',
+                'seo-audit','ai-seo','onboarding','signup','offers','emails','product-marketing','marketing-psychology','content-strategy' },
+    @{ Repo = 'wondelai/skills'; Sha = '436074a61568d7805e94607bdedec4a73784a6da'; Base = ''
+       Skills = 'mom-test','jobs-to-be-done','lean-startup','hundred-million-offers','storybrand-messaging','obviously-awesome',
+                'crossing-the-chasm','hooked-ux','continuous-discovery','blue-ocean-strategy','lean-analytics',
+                'monetizing-innovation','design-sprint','one-page-marketing','inspired-product','made-to-stick' },
+    @{ Repo = 'alexdcd/Mafia-Claude-Skills'; Sha = '1d6b20b07ee07c38e91263ba56aab019801dcbb2'; Base = 'skills'
+       Skills = 'landing-page-mastery' },
+    @{ Repo = 'alirezarezvani/claude-skills'; Sha = '40b19f35dbeb989f87fae219f700cbc7af635a61'; Base = 'c-level-advisor/executive-mentor/skills'
+       Skills = 'executive-mentor','challenge','stress-test','hard-call','board-prep','postmortem' }
+)
+$tmp = Join-Path $env:TEMP 'skills-negocio'
+foreach ($r in $negocio) {
+    $dir = Join-Path $tmp ($r.Repo -replace '/','_')
+    if (Test-Path $dir) { Remove-Item -Recurse -Force $dir }
+    git init -q $dir
+    git -C $dir fetch -q --depth 1 "https://github.com/$($r.Repo).git" $r.Sha
+    git -C $dir checkout -q FETCH_HEAD
+    if ($LASTEXITCODE -ne 0) { Write-Host "  No se pudo descargar $($r.Repo)" -ForegroundColor Red; continue }
+    foreach ($n in $r.Skills) {
+        $src = if ($r.Base) { Join-Path (Join-Path $dir $r.Base) $n } else { Join-Path $dir $n }
+        if (-not (Test-Path (Join-Path $src 'SKILL.md'))) { Write-Host "  falta $n en $($r.Repo)" -ForegroundColor Yellow; continue }
+        $d = Join-Path $destSkills $n
+        if (Test-Path $d) { Remove-Item -Recurse -Force $d }
+        Copy-Item -Recurse $src $d
+    }
+    Write-Host "  $($r.Repo): $($r.Skills.Count) skills"
+}
+Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
+
+# --- 4. Skills de diseno de terceros (con npx) -----------------------------------
+Write-Host "=== Skills de diseno ===" -ForegroundColor Cyan
 if (-not (Get-Command npx -ErrorAction SilentlyContinue)) {
     Write-Host "Falta Node.js. Instalalo desde https://nodejs.org y vuelve a ejecutar este script." -ForegroundColor Red
     exit 1

@@ -32,7 +32,21 @@ powershell -ExecutionPolicy Bypass -File .\mi-config-claude\instalar.ps1
 git clone https://github.com/cvelezdevi/segundo-cerebro.git
 ```
 
+## Lo más fácil: doble clic
+
+El instalador deja en `Proyectos César` tres archivos y una guía (`EMPEZAR-AQUI.md`):
+
+| Archivo | Para qué |
+|---|---|
+| `Nuevo proyecto.cmd` | Crea un proyecto con su cerebro `docs/` |
+| `Adaptar proyecto.cmd` | Da el formato a un proyecto que copiaste en la carpeta |
+| `Sincronizar proyectos.cmd` | Actualiza las fichas del segundo cerebro |
+
+Las fuentes están en `lanzadores/`.
+
 ## Qué instala
+
+**Diseño** (con `npx skills`):
 
 | Skill | Repositorio |
 |---|---|
@@ -41,7 +55,19 @@ git clone https://github.com/cvelezdevi/segundo-cerebro.git
 | Taste Skill | `Leonxlnx/taste-skill` |
 | Emil Kowalski | `emilkowalski/skills` |
 
-Requisitos: Node.js (y Python 3 para UI UX Pro Max).
+**Negocio** (revisadas a mano y fijadas a un commit, con `git`):
+
+| Repositorio | Skills |
+|---|---|
+| `coreyhaines31/marketingskills` | copywriting, copy-editing, cro, pricing, launch, marketing-plan, customer-research, competitors, seo-audit, ai-seo, onboarding, signup, offers, emails, product-marketing, marketing-psychology, content-strategy |
+| `wondelai/skills` | mom-test, jobs-to-be-done, lean-startup, hundred-million-offers, storybrand-messaging, obviously-awesome, crossing-the-chasm, hooked-ux, continuous-discovery, blue-ocean-strategy, lean-analytics, monetizing-innovation, design-sprint, one-page-marketing, inspired-product, made-to-stick |
+| `alexdcd/Mafia-Claude-Skills` | landing-page-mastery (en español) |
+| `alirezarezvani/claude-skills` | executive-mentor, challenge, stress-test, hard-call, board-prep, postmortem |
+
+Del artículo de Snyk se descartaron: `founderjourney/claude-skills` (ya no existe),
+Snyk Fix (necesita cuenta y MCP de Snyk), PPTX y skill-creator (ya vienen con Claude).
+
+Requisitos: Git, Node.js (y Python 3 para UI UX Pro Max).
 
 ## Crear un proyecto nuevo (con su propio cerebro)
 
