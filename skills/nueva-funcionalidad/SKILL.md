@@ -14,6 +14,13 @@ Lee `docs/00-Inicio.md`, `producto/prd.md`, `diseno/flujos-ux.md`, `tecnico/arqu
 Busca en `docs/producto/funcionalidades/` si ya hay una spec de esto: si existe, continúa desde su estado.
 Si `Preguntas.md` tiene la fase 1 sin responder y la funcionalidad es grande, dilo en 1 línea y ofrece `completar-proyecto` antes.
 
+**Modificar o descartar** una funcionalidad existente: abre su spec, registra el cambio y su motivo en la spec (sección
+"Historial de cambios"), revisa el impacto en datos, API, pantallas y otras specs, y sigue los pasos 2–5 solo con lo que cambia.
+Descartar: `estado: descartada` con motivo; quita su código solo con aprobación.
+
+**Modo "pregúntame"**: si César lo pide o la petición es muy corta, no rellenes nada por deducción: entrevista primero
+(tandas de 3 con opciones), luego resume lo entendido en 5 líneas y espera su "sí" antes de escribir la spec.
+
 ## 1. Especificación
 Crea `docs/producto/funcionalidades/NNNN-<slug>.md` desde `plantillas/funcionalidad.md` (de esta skill; NNNN correlativo).
 Rellena todo lo deducible. Lo que falte, pregúntalo con AskUserQuestion en tandas de hasta 3, con opciones y tu recomendación

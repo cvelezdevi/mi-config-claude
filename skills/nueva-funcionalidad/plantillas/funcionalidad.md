@@ -57,6 +57,10 @@ flowchart LR
 
 ## Riesgos y preguntas abiertas
 
+## Historial de cambios
+| Fecha | Cambio | Motivo |
+|---|---|---|
+
 ## Resultado (al terminar)
 - Verificación: tests · qa-tester · ui-reviewer · security-review
 - Qué quedó en el backlog:

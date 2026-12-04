@@ -1,9 +1,9 @@
 # Mi flujo de trabajo con Claude Code
 
-**La idea:** hablas normal ("quiero que los usuarios puedan pagar con tarjeta") y Claude decide qué skills, agentes y
-validaciones usar. Tú decides el *qué* y el *por qué*, apruebas planes y pruebas el resultado. Claude hace de equipo:
-producto, diseño, desarrollo, QA y documentación. El mapa de "qué pides → qué hace → qué valida" está en el `CLAUDE.md`
-de esta carpeta y se carga solo en cada sesión.
+**La idea:** hablas normal y Claude decide qué skills, agentes y validaciones usar. Tú decides el *qué* y el *por qué*,
+respondes preguntas con clics, apruebas planes y pruebas el resultado. Claude hace de equipo: producto, investigación,
+diseño, desarrollo, QA y documentación. El mapa "qué pides → qué hace → qué valida" está en el `CLAUDE.md` de esta carpeta
+y se carga solo en cada sesión.
 
 ---
 
@@ -11,115 +11,140 @@ de esta carpeta y se carga solo en cada sesión.
 
 | Quiero… | Abro una sesión de Claude Code en… |
 |---|---|
-| Trabajar en un proyecto (todo: ideas, diseño, código, docs, lanzamiento) | `Proyectos César\<proyecto>` |
-| Ver o revisar todos mis proyectos, ideas sueltas, revisión semanal | `Proyectos César\segundo-cerebro` |
-| Cambiar cómo trabaja Claude (skills, reglas, plantilla, instalador) | `Proyectos César\mi-config-claude` |
+| Todo lo de un proyecto: ideas, mercado, estrategia, diseño, código, docs, lanzamiento | `Proyectos César\<proyecto>` |
+| Ver todos mis proyectos, ideas sueltas, revisión semanal | `Proyectos César\segundo-cerebro` |
+| Cambiar cómo trabaja Claude, revisar skills nuevas | `Proyectos César\mi-config-claude` |
 
-**Una sesión = una carpeta = una tarea.** Al cambiar de tarea grande escribe `/clear` (la memoria está en `docs/`, no se pierde).
+**Una sesión = una carpeta = una tarea.** Al cambiar de tarea grande: `/clear` (la memoria está en `docs/`).
 
 ## 2. Qué es automático y qué haces tú
 
 | Momento | Automático (Claude) | Tú |
 |---|---|---|
-| Abres una sesión en un proyecto | Te dice el estado: % del cerebro, fase, tareas abiertas, siguiente paso | Leer y decir qué quieres |
-| Pides algo | Elige skills/agentes, pregunta solo lo que falta, con opciones | Responder con clics |
-| Tarea mediana o grande | Escribe el plan en `docs/PLAN.md` y espera | Revisar y decir **adelante** (o corregir) |
-| Construye | Tests, commits locales por fase, verifica (qa-tester, ui-reviewer, security-review) | Probar tú mismo lo importante |
-| Termina algo | Actualiza `docs/` (agente documentador), bitácora y ficha central | — |
-| Cierras el día | Con "listo por hoy": bitácora, siguientes pasos, commit | Decir **listo por hoy**; pedir **push** si quieres subirlo |
-| Cada semana | — | Sesión en `segundo-cerebro` → `/revisar-boveda` (10 min) |
-| Proyecto nuevo o traído | — | Doble clic en el `.cmd` y pegar la frase (ver 3 y 4) |
-| Publicar en producción, borrar datos, pagos reales | Prepara todo y **pregunta** | Confirmar |
+| Abres una sesión en un proyecto | Te dice el estado: % del cerebro, fase, tareas abiertas, siguiente paso | Decir qué quieres |
+| Pides algo | Elige skills y agentes, lee `docs/`, pregunta lo que falta con opciones | Responder con clics |
+| Tarea mediana o grande | Plan en `docs/PLAN.md` y espera | Decir **adelante** o corregir |
+| Construye | Tests, commits locales, verifica (qa-tester, ui-reviewer, security-review) | Probar lo importante |
+| Termina algo | Actualiza `docs/`, bitácora y ficha central | — |
+| "listo por hoy" | Bitácora, siguientes pasos, commit | Pedir **push** si quieres subirlo |
+| Publicar, borrar datos, pagos reales, cambiar plugins | Prepara y **pregunta** | Confirmar |
 
-Lo único que **sí o sí** haces a mano: crear/adaptar con doble clic, abrir la sesión en la carpeta correcta, aprobar planes,
-confirmar acciones irreversibles y la revisión semanal.
+A mano, sí o sí: doble clic para crear o adaptar, abrir la sesión en la carpeta correcta, aprobar planes, confirmar lo
+irreversible, `/revisar-boveda` cada semana y `revisa mis skills` cuando instales algo.
 
-## 3. Proyecto nuevo (15–30 min la primera vez)
+## 3. Cómo pedir (sin escribir mucho)
 
-1. Doble clic en `Nuevo proyecto.cmd` → nombre sin espacios ni tildes.
-   *Por detrás:* crea la carpeta con su cerebro `docs/`, git, `CLAUDE.md`, la ficha en el segundo cerebro, y copia *completa el proyecto*.
-2. Claude → Code → nueva sesión → selector de carpeta → el proyecto → **Ctrl+V** → Enter.
-3. **Fase 1 Esencial** (problema, cliente, propuesta de valor, modelo de negocio, competencia, éxito).
-   Al cerrar: abogado del diablo con la objeción más fuerte y cómo probarla en menos de una hora. Decides seguir o no.
-4. **Fase 2 Diseño**: usuarios, flujos, tono, dirección visual → crea `design-system.md` y `voz-y-tono.md`.
-5. **Fase 3 Técnico**: Claude propone stack (ADR), instala buenas prácticas de ese stack, pone los comandos reales y arma
-   el plan del MVP en `PLAN.md`, una spec por funcionalidad.
-6. (Recomendado) "crea el repo en GitHub" — necesita `gh` instalado (`winget install GitHub.cli`, una vez).
-7. Apruebas el plan → se construye funcionalidad por funcionalidad (sección 6).
-8. **Fase 4 Lanzamiento**: "vamos a lanzar" → checklist completo (sección 7).
+| Si quieres… | Escribe | Qué pasa |
+|---|---|---|
+| Que no asuma nada | `pregúntame: <tema en pocas palabras>` | Te entrevista en tandas de 3 con opciones, resume lo entendido en 5 líneas y espera tu "sí" |
+| Que avance solo con lo que sabe | Lo que quieres, en una frase | Lee `docs/` y el código; pregunta solo lo que cambia el resultado |
+| Solo una opinión | `¿qué opinas de…?` | Responde con recomendación y porqué, sin tocar archivos |
+| Que lo piense antes de hacer | **Shift+Tab** hasta *Plan mode* y pide | Investiga y propone; no cambia nada hasta que apruebes |
 
-Puedes parar cuando quieras: la próxima sesión te dice dónde quedaste.
+Ejemplos cortos que bastan: *"pregúntame: app de reservas para barberías"* · *"agrega login con Google"* ·
+*"investiga la competencia en México"* · *"replantea el modelo de negocio"* · *"¿qué stack me conviene?"* ·
+*"esto falla: <pega el error>"* · *"vamos a lanzar"* · *"listo por hoy"*.
 
-## 4. Proyecto que ya tenía
+## 4. Proyecto nuevo, paso a paso
 
-1. Copia la carpeta en `Proyectos César` (o `git clone`). Doble clic en `Adaptar proyecto.cmd` → número.
-2. Nueva sesión en esa carpeta → **Ctrl+V** (*adapta este proyecto*).
+1. Doble clic en `Nuevo proyecto.cmd` → nombre sin espacios ni tildes (ej. `reservas-barberias`).
+   *Por detrás:* crea la carpeta con `docs/`, git, `CLAUDE.md`, la ficha central, y copia *completa el proyecto*.
+2. Claude → **Code** → nueva sesión → selector de carpeta → el proyecto.
+3. Pega (**Ctrl+V**) *completa el proyecto* — o escribe *pregúntame: <tu idea en una línea>* si no quieres dar contexto.
+4. **Fase 1 Esencial:** problema, cliente, valor, modelo de negocio, competencia, éxito. Al cerrar: abogado del diablo.
+5. Pide **"investiga el mercado"** (sección 6): competencia, precios, tamaño, oportunidades. Si contradice la idea, **"replantea"**.
+6. **Fase 2 Diseño:** usuarios, flujos, tono, dirección visual → `design-system.md`, `voz-y-tono.md`.
+7. **Fase 3 Técnico:** **"¿qué stack me conviene?"** (sección 7) → ADR, skills del stack, comandos, plan del MVP en `PLAN.md`.
+8. **"crea el repo en GitHub"** (privado).
+9. Apruebas el plan → funcionalidad por funcionalidad (sección 8).
+10. **"vamos a lanzar"** → checklist completo (sección 9).
+
+Puedes parar en cualquier punto: la próxima sesión te dice dónde quedaste.
+
+## 5. Proyecto que ya tenía, paso a paso
+
+1. Copia la carpeta en `Proyectos César` (o `git clone <url>` dentro de esa carpeta).
+2. Doble clic en `Adaptar proyecto.cmd` → número. Si el nombre tiene espacios o tildes, acepta renombrar (**S**).
+3. Nueva sesión en esa carpeta → **Ctrl+V** (*adapta este proyecto*).
    *Por detrás:* un subagente lee todo el código; Claude rellena arquitectura, datos, API, diseño y comandos marcados
-   *(del código)*, crea los documentos avanzados que aplican y te pide **confirmar lo deducido** antes de preguntarte el resto
-   (empezando por el negocio, que el código no cuenta).
-3. Desde ahí, igual que un proyecto nuevo.
+   *(del código)* y crea los documentos avanzados que aplican.
+4. Te pide **confirmar lo deducido** y luego pregunta lo que el código no dice (negocio, usuarios, metas).
+5. Recomendado: **"evalúa si este stack escala"** (`elegir-stack` en modo evaluación) y **"investiga el mercado"**.
+6. Desde ahí, igual que un proyecto nuevo.
 
-## 5. El ciclo de una startup (qué pasa en cada etapa)
+## 6. Investigación, ideas y asesoría
 
-| Etapa | Lo que dices | Claude usa | Queda en `docs/` | Para pasar a la siguiente |
-|---|---|---|---|---|
-| Descubrir | "tengo una idea…", "¿vale la pena?" | interrogar-idea, devil-advocate, mom-test, jobs-to-be-done | `producto/vision.md` | Problema real y cliente concreto; 5+ conversaciones con clientes |
-| Definir | "completa el proyecto" | completar-proyecto, lean-startup, pricing | `prd.md`, `metricas.md`, `proyecciones.md` | MVP mínimo que prueba el supuesto más riesgoso |
-| Diseñar | "diseñemos la app", "flujo de registro" | ui-ux-pro-max, impeccable, frontend-design, Figma | `flujos-ux.md`, `design-system.md`, `voz-y-tono.md` | Flujos principales con todos sus estados |
-| Arquitectura | "elige el stack", "modelo de datos" | ADR, find-skills, feature-dev | `arquitectura.md`, `modelo-datos.md`, `api.md`, `seguridad.md` | Stack decidido y comandos funcionando |
-| Construir | "agrega X", "arregla Y" | nueva-funcionalidad, Superpowers (TDD, depuración), qa-tester, ui-reviewer | `funcionalidades/`, `PLAN.md`, `CHANGELOG.md` | Criterios de aceptación verificados |
-| Lanzar | "vamos a lanzar" | preparar-lanzamiento, /security-review, launch, landing-page-mastery, emails | `lanzamiento-<fecha>.md`, `deploy.md` | Sin bloqueadores ❌ |
-| Medir y aprender | "¿cómo vamos?", "por qué no convierte" | lean-analytics, cro, onboarding, customer-research, postmortem | `metricas.md`, `Bitacora.md`, ADRs | Decidir: seguir, cambiar o parar |
-| Inversión | "proyecciones", "pitch" | proyecciones-financieras, board-prep, Pitch Deck Advisor | `proyecciones.xlsx/.md` | Números coherentes y defendibles |
+- **"investiga el mercado / la competencia / tendencias en <país>"** → `investigar-mercado`. Te pregunta qué decisión
+  quieres tomar, busca con fuentes y deja `docs/investigacion/<fecha>-<tema>.md` con benchmark (competidor × funciones,
+  precios, posicionamiento), dolores reales de usuarios con citas, tamaño de mercado con supuestos, 3–5 oportunidades e
+  ideas con un experimento de menos de 2 semanas cada una.
+- **"replantea / asesórame / ¿voy bien? / quiero pivotar"** → `revisar-estrategia`. Diagnóstico (qué es dato y qué es
+  esperanza), 2–4 opciones con riesgo, costo y experimento, y su recomendación. Si decides cambiar: ADR y **cambio en
+  cascada** de visión, PRD, roadmap, métricas, proyecciones, funcionalidades (actualizadas, nuevas o descartadas) y plan.
+- **"proyecciones"** → modelo financiero con 3 escenarios. **"prepara el pitch"** → números + Pitch Deck Advisor.
 
-## 6. Ciclo de una funcionalidad (lo que más harás)
+## 7. Stack tecnológico
 
-Tú: *"quiero que el usuario pueda invitar a su equipo por correo"*. Claude (skill `nueva-funcionalidad`):
+- **"¿qué stack me conviene?"** → `elegir-stack`: pregunta plataformas, escala a 1 y 3 años, tiempo real, sin conexión,
+  IA, pagos, multi-empresa, presupuesto y lo que sabes. Compara 2–3 stacks puntuados contra **tus** requisitos, con costo
+  en MVP / 10 k / 100 k usuarios, dependencia del proveedor y cómo salir. Recomienda, y con tu "sí" deja ADR,
+  `arquitectura.md` (con la sección de escalabilidad), reglas y skills del stack.
+- **"quiero usar X"** → lo evalúa honestamente (encaja / encaja con riesgos / no encaja) y solo propone otra cosa con motivo fuerte.
+- **"¿esto escala?" / "cambiar de base de datos"** → evalúa, estima el costo de migrar y propone hacerlo por fases (o no).
 
-1. **Lee el contexto** (PRD, flujos, arquitectura, design system) y busca si ya había spec.
-2. **Spec** en `docs/producto/funcionalidades/0003-invitar-equipo.md`: historias, criterios *Dado/Cuando/Entonces*, diagrama
-   de flujo, estados de cada pantalla (vacío, cargando, error, éxito, sin permiso, sin conexión), tablas y migración, endpoints
-   con errores y permisos, casos borde, seguridad, accesibilidad y eventos de analítica. Te pregunta solo 2–3 cosas.
-3. **Tamaño:** pequeña → la hace; mediana/grande → plan en `PLAN.md` y espera tu **adelante**; si tiene partes independientes,
-   te propone sesiones en paralelo en ramas separadas.
-4. **Construye** por fases: datos → lógica/API (tests primero) → interfaz → pulido. Commit local por fase.
-5. **Verifica:** tests + lint + build, `qa-tester` contra los criterios, `ui-reviewer` en la interfaz, `/security-review` si toca
-   login, pagos, permisos, archivos o datos personales. Lo menor va al backlog.
-6. **Documenta:** `documentador` actualiza flujos, datos, API y arquitectura; spec en `hecha`; bitácora y roadmap.
-7. Te responde en 3 líneas: qué hizo, cómo lo verificó, qué sigue. **Tú lo pruebas** y pides push.
+## 8. Funcionalidades: crear, cambiar, quitar
 
-Bugs: "esto falla: <pega el error>" → reproduce, causa raíz, test que falla, arreglo, test pasa; si fue una trampa sutil la
-anota en "Trampas conocidas" del `CLAUDE.md` para que no se repita.
+Tú: *"quiero que el usuario pueda invitar a su equipo"*. Claude (`nueva-funcionalidad`):
+1. Lee el contexto y busca si ya había una spec.
+2. Spec en `docs/producto/funcionalidades/NNNN-<nombre>.md`: historias, criterios *Dado/Cuando/Entonces*, flujo, los 6 estados
+   de cada pantalla, datos y migración, endpoints, permisos, casos borde, seguridad, accesibilidad, analítica.
+3. Pequeña → la hace. Mediana/grande → plan en `PLAN.md` y espera **adelante**. Partes independientes → sesiones en paralelo.
+4. Construye por fases (datos → API con tests primero → interfaz → pulido), commit por fase.
+5. Verifica (tests, `qa-tester`, `ui-reviewer`, `/security-review` si toca login, pagos, permisos, archivos o datos personales).
+6. Documenta y te responde en 3 líneas.
 
-## 7. Antes de publicar
+**Cambiar:** *"en invitaciones, que expiren a las 48 h"* → actualiza la spec (historial de cambios), revisa el impacto y
+construye solo lo que cambia. **Quitar:** *"descarta la funcionalidad de chat"* → spec en `descartada` con motivo; el código
+se borra solo si lo apruebas. **Bugs:** *"esto falla: <error>"* → causa raíz, test que falla, arreglo, test pasa.
 
-"vamos a lanzar" → `preparar-lanzamiento` corre tests, build, `/security-review`, auditoría de dependencias, QA de todas las
-funcionalidades, revisión de interfaz, rendimiento y SEO, y revisa datos, backups, deploy con **plan para volver atrás**,
-monitoreo de errores, analítica, legal (privacidad, términos), landing y correos. Deja un informe con ✅ ⚠️ ❌.
-Sin ❌ te propone versión y pasos de deploy, y **tú confirmas**. A las 2 semanas agenda una revisión de métricas.
+## 9. Antes de publicar
+*"vamos a lanzar"* → `preparar-lanzamiento`: tests, build, `/security-review`, dependencias, QA, interfaz, rendimiento, SEO,
+datos y backups, deploy con plan para volver atrás, monitoreo, analítica, legal, landing y correos. Informe ✅ ⚠️ ❌.
+Sin ❌ te propone versión y pasos de deploy, y **tú confirmas**. A las 2 semanas, revisión de métricas.
 
-## 8. Cómo cambio la información
+## 10. Skills y plugins nuevos
+Las skills nuevas **no entran solas** al flujo: Claude solo ve su nombre y descripción, y con cientos instaladas las
+descripciones se recortan. Cada vez que instales algo:
+1. Sesión en `mi-config-claude` → **"revisa mis skills"** (`revisar-skills`).
+2. Revisa los hooks y scripts de lo nuevo, detecta duplicados, elige la preferida por tarea y te propone qué entra a la tabla
+   y qué plugins desactivar. Con tu "sí" actualiza el `CLAUDE.md` raíz y lo sube.
 
-- **Pidiéndoselo a Claude** (lo normal): "cambia el precio a 15 USD", "el cliente ideal ahora son clínicas". Actualiza
-  todos los documentos afectados y, si es una decisión importante, crea un ADR con el porqué.
-- **En Obsidian**: abre `docs/` del proyecto como bóveda y edita a mano (por ejemplo, responder `Preguntas.md`).
-  La siguiente sesión Claude lo lee. Al cambiar `estado`, haz doble clic en `Sincronizar proyectos.cmd`.
-- **Nunca** pongas contraseñas o claves en `docs/`: van en `.env` del proyecto.
-- Si Claude se equivoca en algo que ya sabía: díselo; si es de los que se repiten, pídele "agrégalo a Trampas conocidas".
+## 11. Proyectos que puedan crecer (ideas)
 
-## 9. Mi día típico
+**Producto y negocio**
+- Elige un nicho con dolor caro y frecuente; gánalo antes de ampliar (*beachhead*).
+- Precio que crece con el valor: planes por uso, asientos o volumen; plan anual; *add-ons*.
+- Crecimiento dentro del producto: invitar al equipo, compartir resultados, plantillas públicas, integraciones.
+- Ventajas que se acumulan: datos propios que mejoran el producto, integraciones, comunidad, contenido SEO.
+- B2B primero si buscas ingresos estables; B2C solo con un bucle viral o de hábito claro.
+- IA como función que ahorra trabajo medible, no como adorno; controla su costo por usuario.
+- Mide desde el día 1: activación, retención por cohorte, conversión a pago, CAC y LTV.
 
-1. Abro la sesión en el proyecto → leo el estado (2 líneas).
-2. Le digo lo que quiero hacer hoy (una cosa a la vez). Si es grande: **Shift+Tab** hasta *Plan mode* para que solo
-   investigue y proponga; apruebo; vuelvo a modo normal.
-3. Mientras construye, pienso producto, diseño o hablo con usuarios. Respondo sus preguntas con clics.
-4. Pruebo lo que entregó. Si algo no me gusta, lo digo en una frase.
-5. Entre tareas distintas: `/clear`. Si una sesión se desvía: **Esc** para pararla; **Esc Esc** para volver a un punto anterior.
-6. Al final: **listo por hoy** → bitácora, siguientes pasos y commit. Pido **push** si quiero subirlo.
+**Técnico (decidir el día 1, construir cuando haga falta)**
+- Monolito modular (no microservicios); Postgres como fuente de verdad.
+- Multi-empresa (`tenant_id` + permisos) desde el inicio si es B2B.
+- Trabajos pesados en colas; caché y CDN para lo público; migraciones versionadas.
+- Entornos local / preview / producción; CI con tests en cada cambio; feature flags para lanzar por partes.
+- Registro de errores, métricas y alertas; backups probados.
+- API pensada para terceros si las integraciones serán parte del negocio; textos traducibles si habrá otros países.
 
-**Cada semana:** `/revisar-boveda` en `segundo-cerebro`. **Cada mes:** "revisa el CLAUDE.md y sugiere qué podar" y,
-tras 2–3 semanas de uso, decidir qué skills poco usadas quitar (cada una ocupa algo de contexto).
+## 12. Mi día típico
+1. Abro la sesión en el proyecto → leo el estado.
+2. Pido una cosa (o *pregúntame: …*). Si es grande, Plan mode.
+3. Mientras construye: pienso producto, hablo con usuarios, reviso investigación.
+4. Pruebo lo que entregó; corrijo en una frase.
+5. `/clear` entre tareas. **Esc** para parar; **Esc Esc** para volver atrás.
+6. *"listo por hoy"* → bitácora, siguientes pasos y commit; **push** si quiero.
 
-## 10. Conectores útiles
-Figma (ya está) · navegador integrado (lo usa `qa-tester`) · GitHub (`gh`, issues y PRs) · base de datos (p. ej. Supabase)
-cuando el proyecto la tenga · Obsidian (plugin activo).
+**Semanal:** `/revisar-boveda` en `segundo-cerebro`. **Mensual:** *"revisa mis skills"* en `mi-config-claude` y
+*"revisa el CLAUDE.md y sugiere qué podar"* en cada proyecto activo.

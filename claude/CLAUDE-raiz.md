@@ -17,10 +17,19 @@ ejecutas y verificas. No le pidas que nombre skills: identifica qué pide y elig
   riesgos, backlog, proyecciones, `producto/funcionalidades/`, `.claude/rules/`. Los crean `completar-proyecto` y `nueva-funcionalidad`.
 - Al abrir la sesión, un hook te pasa el estado del proyecto: resúmelo en 1-2 líneas y sugiere el siguiente paso.
 
+## Preguntar antes que asumir
+- Si César escribe poco, dice **"pregúntame"** o "no asumas": entrevista primero con AskUserQuestion (tandas de hasta 3,
+  con opciones y tu recomendación primero), resume lo entendido en 5 líneas y espera su "sí" antes de actuar.
+- Siempre pregunta lo que cambia el resultado (para quién, alcance, prioridad, restricciones, gusto visual).
+  No preguntes lo que ya está en `docs/` o en el código: léelo.
+
 ## Qué pide César → qué haces (en orden) → qué validas antes de decir "listo"
 | Pide… | Haz | Valida |
 |---|---|---|
 | Idea nueva, "¿vale la pena?" | `interrogar-idea` (o plugin devil-advocate para decisiones caras) | Veredicto + supuestos a probar guardados |
+| Mercado, competencia, benchmark, "dame ideas" | `investigar-mercado` | Cada dato con fuente; oportunidades con evidencia |
+| Replantear, asesoría, pivotar, "¿voy bien?", escalar el negocio | `revisar-estrategia` → cambios en cascada | ADR + mapa de impacto aplicado |
+| Modificar o quitar una funcionalidad | `nueva-funcionalidad` (modo modificar/descartar) | Impacto en datos, API y otras specs |
 | Definir el proyecto, "qué falta", "sigamos" | `completar-proyecto` | `completado` y `00-Inicio.md` al día |
 | Funcionalidad nueva ("agrega", "quiero que la app…") | `nueva-funcionalidad`: spec → flujo y estados → datos/API → plan → construir → verificar | Criterios de aceptación cumplidos (`qa-tester`) |
 | Error o bug | Reproduce → causa raíz → test que falla → arreglo (skill `systematic-debugging` si está) | Test pasa + comandos del `CLAUDE.md`; si fue sutil, línea en "Trampas conocidas" |
@@ -32,10 +41,29 @@ ejecutas y verificas. No le pidas que nombre skills: identifica qué pide y elig
 | Usuarios, entrevistas, validar | `mom-test`, `customer-research`, `jobs-to-be-done` | Guion y hallazgos en `producto/usuarios.md` |
 | Landing, copy, marketing | `product-marketing`, `copywriting`, `landing-page-mastery`, `cro`; respeta `voz-y-tono.md` | `copy-editing` |
 | Publicar, lanzar | `preparar-lanzamiento` (incluye `/security-review`) | Sin bloqueadores ❌ en el checklist |
-| Inversionistas, pitch | `proyecciones-financieras` → `board-prep` (+ Pitch Deck Advisor si está) | Números coherentes con `vision.md` |
-| Elegir stack | ADR + `find-skills` para buenas prácticas de ese stack + `.claude/rules/convenciones.md` | Comandos reales en `CLAUDE.md` |
+| Inversionistas, pitch | `proyecciones-financieras` → `pitch-deck-advisor` → `board-prep` | Números coherentes con `vision.md` |
+| Elegir, evaluar o cambiar stack; "¿esto escala?" | `elegir-stack` | ADR con opciones puntuadas y costos al crecer |
+| "Instalé skills/plugins nuevos" | `revisar-skills` | Hooks revisados; tabla actualizada |
 | "Listo por hoy", "cierro", "me voy" | `registrar-dia` + commit local | Bitácora y siguientes pasos escritos |
 | Algo que no encaja | Pregunta 1 cosa con opciones (AskUserQuestion) y sigue | — |
+
+## Preferidas cuando hay varias skills para lo mismo
+Esta tabla y las skills propias mandan; las de plugins (Superpowers incluido) complementan, no reemplazan el flujo.
+| Tarea | Preferida | Alternativa |
+|---|---|---|
+| Depurar | `superpowers:systematic-debugging` | `mattpocock-skills:diagnosing-bugs` |
+| Tests primero | `superpowers:test-driven-development` | `mattpocock-skills:tdd` |
+| Plan de implementación | `docs/PLAN.md` + `superpowers:writing-plans` | `feature-dev:feature-dev` |
+| Arquitectura del código | agente `feature-dev:code-architect` | `hzblj-skills:deep-reasoner` |
+| Revisar código | `/code-review` | agente `feature-dev:code-reviewer` |
+| Revisar interfaz | agente `ui-reviewer` | `ui-design-review:review` |
+| Next.js / React / Tailwind | `vercel:react-best-practices`, `hzblj-skills:nextjs-routing`, `hzblj-skills:tailwind` | — |
+| Base de datos Postgres/Supabase | `supabase:supabase-postgres-best-practices` | `zizi-skills:database-optimization` |
+| Deploy | `vercel:deploy` (preview; producción solo con confirmación) | agente `vercel:deployment-expert` |
+| Seguridad | `/security-review` | `zizi-skills:security-and-hardening` |
+| Investigación profunda | `anthropic-skills:deep-research` | — |
+| Pitch | `pitch-deck-advisor:pitch-deck-advisor` | `board-prep` |
+Skills nuevas que no estén aquí: úsalas si su descripción encaja claramente y avisa en 1 línea; sugiere `revisar-skills`.
 
 ## Cómo trabajamos
 1. **Contexto justo.** Al empezar lee solo `docs/00-Inicio.md`; el resto cuando la tarea lo pida (tabla "Contexto" del `CLAUDE.md` del proyecto).

@@ -72,6 +72,10 @@ Proyectos César
 | `nueva-funcionalidad` | skill | Cualquier "agrega / quiero que la app…": spec, estados, datos, plan, construir, verificar, documentar |
 | `preparar-lanzamiento` | skill | Antes de publicar: checklist, `/security-review`, deploy, métricas, informe con bloqueadores |
 | `proyecciones-financieras` | skill | Modelo financiero en Excel: 3 escenarios, unit economics, runway, alertas |
+| `investigar-mercado` | skill | Mercado, competencia, benchmark, tendencias e ideas, con fuentes |
+| `revisar-estrategia` | skill | Asesoría: replantear, pivotar, escalar el negocio; cambios en cascada en todo `docs/` |
+| `elegir-stack` | skill | Stack recomendado o evaluado con opciones puntuadas, costos al crecer y ADR |
+| `revisar-skills` | skill | Integrar skills/plugins nuevos: seguridad, duplicados, preferidas, qué desactivar |
 | `interrogar-idea` | skill | Cuestionar una idea como abogado del diablo |
 | `registrar-dia` | skill | `/registrar-dia` al cerrar |
 | `revisar-boveda` | skill | `/revisar-boveda` cada semana |
