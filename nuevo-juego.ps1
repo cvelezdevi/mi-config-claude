@@ -1,0 +1,36 @@
+# nuevo-juego.ps1 - crea un proyecto de juego nuevo con Claude Code Game Studios
+# Uso:
+#   powershell -ExecutionPolicy Bypass -File "$HOME\mi-config-claude\nuevo-juego.ps1" -Nombre mi-juego
+#
+# Game Studios es una PLANTILLA por proyecto (49 agentes, 75 skills, 15 hooks):
+# cada juego es una copia propia. No se instala de forma global.
+# Fuente: https://github.com/Donchitos/Claude-Code-Game-Studios (licencia MIT)
+
+param(
+    [Parameter(Mandatory = $true)][string]$Nombre,
+    [string]$Carpeta = "$HOME\Juegos"
+)
+
+foreach ($req in 'git', 'python') {
+    if (-not (Get-Command $req -ErrorAction SilentlyContinue)) {
+        Write-Host "Falta $req. Instalalo y vuelve a ejecutar este script." -ForegroundColor Red
+        exit 1
+    }
+}
+
+$destino = Join-Path $Carpeta $Nombre
+if (Test-Path $destino) {
+    Write-Host "Ya existe $destino. Elige otro nombre." -ForegroundColor Red
+    exit 1
+}
+
+New-Item -ItemType Directory -Force $Carpeta | Out-Null
+git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git $destino
+if ($LASTEXITCODE -ne 0) { Write-Host "No se pudo clonar la plantilla." -ForegroundColor Red; exit 1 }
+
+# Desvincula la plantilla original para que el juego sea un proyecto tuyo
+git -C $destino remote rename origin plantilla
+
+Write-Host ""
+Write-Host "Listo: $destino" -ForegroundColor Green
+Write-Host "Abre esa carpeta en Claude (la raiz, donde esta CLAUDE.md) y escribe /start o /prototype con tu idea."
