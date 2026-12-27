@@ -17,7 +17,7 @@ de `completar-proyecto`.
 - `/security-review` sobre el código. Busca secretos en git (`git log -p | Select-String` de claves típicas) y que `.env` esté ignorado.
 - Dependencias: `npm audit --omit=dev` (o el equivalente del stack).
 - Agente `qa-tester`: criterios de aceptación de todas las specs con `estado: hecha` y el flujo principal de punta a punta.
-- Agente `ui-reviewer` en las pantallas principales; rendimiento y saltos de diseño con Lighthouse o `fix-layout-shift` si es web.
+- Si es web, `/impeccable audit`; agente `ui-reviewer` en las pantallas principales; rendimiento y saltos de diseño con Lighthouse o `fix-layout-shift` si es web.
 - Si es web pública: `seo-audit` (y `ai-seo` si importa aparecer en respuestas de IA).
 
 ## 3. Checklist (cada punto: ✅ listo · ⚠️ riesgo aceptable · ❌ bloquea)

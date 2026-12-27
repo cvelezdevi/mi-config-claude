@@ -33,7 +33,7 @@ ejecutas y verificas. No le pidas que nombre skills: identifica qué pide y elig
 | Definir el proyecto, "qué falta", "sigamos" | `completar-proyecto` | `completado` y `00-Inicio.md` al día |
 | Funcionalidad nueva ("agrega", "quiero que la app…") | `nueva-funcionalidad`: spec → flujo y estados → datos/API → plan → construir → verificar | Criterios de aceptación cumplidos (`qa-tester`) |
 | Error o bug | Reproduce → causa raíz → test que falla → arreglo (skill `systematic-debugging` si está) | Test pasa + comandos del `CLAUDE.md`; si fue sutil, línea en "Trampas conocidas" |
-| Pantalla, estilo, "se ve feo" | `design-system.md` primero (si falta, créalo); `impeccable` / frontend-design / `ui-ux-pro-max`; movimiento con `emil-design-eng` | `ui-reviewer` + navegador en móvil y escritorio |
+| Pantalla, estilo, "se ve feo" | `design-system.md` primero (si falta, créalo); `impeccable` (principal, no la mezcles con otra en la misma página); movimiento con `emil-design-eng` | `impeccable detect` limpio + `ui-reviewer` + navegador en móvil y escritorio |
 | Cambio de flujo o UX | Actualiza `diseno/flujos-ux.md` y la spec antes del código | Estados: vacío, cargando, error, éxito, sin permiso |
 | Base de datos, modelo, API | `tecnico/modelo-datos.md` / `api.md`; ADR si es decisión difícil de revertir | Migración probada en local; nunca en producción sin confirmar |
 | Decisión técnica o de negocio difícil | ADR en `decisiones/`; `hard-call`, `stress-test`, `challenge` | Alternativas descartadas por escrito |
@@ -61,6 +61,7 @@ Esta tabla y las skills propias mandan; las de plugins (Superpowers incluido) co
 | Base de datos Postgres/Supabase | `supabase:supabase-postgres-best-practices` | `supabase:supabase` |
 | Deploy | `vercel:deploy` (preview; producción solo con confirmación) | agente `vercel:deployment-expert` |
 | Seguridad | `/security-review` | `vercel:client-side-security` (web) |
+| Diseñar o mejorar webs | `impeccable` | `design-taste-frontend`, `ui-ux-pro-max`, `frontend-design` (solo si César las pide) |
 | Design system | `design-system` | `design:design-system` |
 | Investigación UX, journey | `design-skills:ux-research`, `design-skills:journey-mapping` | `design:user-research` |
 | Figma → código | `figma:figma-design-to-code` | `figma:figma-use` |
@@ -82,7 +83,8 @@ Skills nuevas que no estén aquí: úsalas si su descripción encaja claramente 
 3. **Tamaño decide el ritmo.** Pequeño (≤ 3 archivos, claro): hazlo y verifica. Mediano/grande: plan por fases en `docs/PLAN.md`
    y espera "adelante". Partes independientes y grandes: propón sesiones en paralelo, cada una en su rama.
 4. **Verificación siempre.** Nada está "listo" sin: comandos de `CLAUDE.md` (tests, lint, build), `qa-tester` en funcionalidades,
-   `ui-reviewer` en interfaces, `/security-review` si toca login, pagos, permisos, subida de archivos o datos personales.
+   `ui-reviewer` en interfaces, `~/.claude/skills/impeccable/scripts/impeccable detect <archivos>` en webs (que no parezcan hechas
+   con IA: corrige cada aviso o explica por qué es intencional), `/security-review` si toca login, pagos, permisos, subida de archivos o datos personales.
 5. **Subagentes para lo pesado.** Exploración, investigación o revisión amplia → subagente; vuelve solo el resumen.
 6. **El cerebro se mantiene solo.** Tras cada funcionalidad o cambio de estructura, agente `documentador`. Si cambias `estado`
    o `completado` de un proyecto, ejecuta `mi-config-claude\sincronizar-proyectos.ps1`.

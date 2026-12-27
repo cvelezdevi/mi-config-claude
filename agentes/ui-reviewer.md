@@ -19,6 +19,7 @@ No edites el código: entrega una revisión priorizada.
    - **Movimiento:** con propósito, rápido, respeta `prefers-reduced-motion`.
    - **Responsive:** nada se rompe en móvil ni con textos largos.
    - **Aspecto genérico de IA:** degradados violetas sin motivo, tarjetas iguales, iconos decorativos de relleno.
+     En webs ejecuta `~/.claude/skills/impeccable/scripts/impeccable detect <archivos>` e incluye sus avisos.
 
 ## Respuesta
 Tabla ordenada por impacto: problema → dónde (archivo o pantalla) → arreglo concreto.

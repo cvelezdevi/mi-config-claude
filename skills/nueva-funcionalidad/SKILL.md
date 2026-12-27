@@ -47,7 +47,7 @@ Si la decisión es difícil de revertir (base de datos, proveedor, autenticació
 ## 4. Verificar (no digas "listo" sin esto)
 1. Comandos del `CLAUDE.md`: tests, lint, build.
 2. Agente `qa-tester` contra los criterios de aceptación de la spec.
-3. Si hay interfaz: agente `ui-reviewer` (y `break-ui` si hay listas, tablas o textos variables).
+3. Si hay interfaz web: `impeccable detect` sin avisos pendientes. En toda interfaz: agente `ui-reviewer` (y `break-ui` si hay listas, tablas o textos variables).
 4. Si toca login, pagos, permisos, subida de archivos o datos personales: `/security-review`.
 5. Corrige lo crítico; lo menor va a `docs/gestion/backlog.md` (créalo si no existe).
 
