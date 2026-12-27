@@ -33,7 +33,7 @@ ejecutas y verificas. No le pidas que nombre skills: identifica qué pide y elig
 | Definir el proyecto, "qué falta", "sigamos" | `completar-proyecto` | `completado` y `00-Inicio.md` al día |
 | Funcionalidad nueva ("agrega", "quiero que la app…") | `nueva-funcionalidad`: spec → flujo y estados → datos/API → plan → construir → verificar | Criterios de aceptación cumplidos (`qa-tester`) |
 | Error o bug | Reproduce → causa raíz → test que falla → arreglo (skill `systematic-debugging` si está) | Test pasa + comandos del `CLAUDE.md`; si fue sutil, línea en "Trampas conocidas" |
-| Pantalla, estilo, "se ve feo" | `design-system.md` primero (si falta, créalo); `impeccable` / frontend-design / `ui-ux-pro-max`; movimiento con `animate` | `ui-reviewer` + navegador en móvil y escritorio |
+| Pantalla, estilo, "se ve feo" | `design-system.md` primero (si falta, créalo); `impeccable` / frontend-design / `ui-ux-pro-max`; movimiento con `emil-design-eng` | `ui-reviewer` + navegador en móvil y escritorio |
 | Cambio de flujo o UX | Actualiza `diseno/flujos-ux.md` y la spec antes del código | Estados: vacío, cargando, error, éxito, sin permiso |
 | Base de datos, modelo, API | `tecnico/modelo-datos.md` / `api.md`; ADR si es decisión difícil de revertir | Migración probada en local; nunca en producción sin confirmar |
 | Decisión técnica o de negocio difícil | ADR en `decisiones/`; `hard-call`, `stress-test`, `challenge` | Alternativas descartadas por escrito |
@@ -64,7 +64,7 @@ Esta tabla y las skills propias mandan; las de plugins (Superpowers incluido) co
 | Design system | `design-system` | `design:design-system` |
 | Investigación UX, journey | `design-skills:ux-research`, `design-skills:journey-mapping` | `design:user-research` |
 | Figma → código | `figma:figma-design-to-code` | `figma:figma-use` |
-| Animación web | `animate` | `hzblj-skills:gsap-*` |
+| Animación web | `emil-design-eng` | `hzblj-skills:gsap-*` |
 | Móvil (Expo / React Native) | `animate-expo`, agente `hzblj-skills:mobile-developer` | `hzblj-skills:reanimated-*` |
 | IA dentro del producto | `vercel:ai-sdk` + `claude-api` | agente `vercel:ai-architect` |
 | Métricas, SQL | `data:analyze`, `data:sql-queries` | — |
