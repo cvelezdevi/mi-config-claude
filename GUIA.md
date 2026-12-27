@@ -120,6 +120,8 @@ Proyectos César
 - Una regla nueva solo entra después de un error real, con su porqué.
 
 ## F. PC nueva
+En Mac: ver la sección "En Mac" de `README.md`. En Windows:
+
 1. Instala Claude, Git, Node.js, Python y Obsidian. Inicia sesión en Claude.
 2. En PowerShell:
    ```powershell

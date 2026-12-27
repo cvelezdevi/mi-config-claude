@@ -32,6 +32,31 @@ powershell -ExecutionPolicy Bypass -File .\mi-config-claude\instalar.ps1
 git clone https://github.com/cvelezdevi/segundo-cerebro.git
 ```
 
+## En Mac
+
+Mismas funciones, sin PowerShell (scripts en `mac/`, usan el Python que trae macOS). En Terminal:
+
+```bash
+mkdir -p "$HOME/Documents/Proyectos César"
+cd "$HOME/Documents/Proyectos César"
+git clone https://github.com/cvelezdevi/mi-config-claude.git
+git clone https://github.com/cvelezdevi/segundo-cerebro.git
+./mi-config-claude/mac/instalar.sh
+```
+
+| Windows | Mac |
+|---|---|
+| `instalar.ps1 [-SoloPropias]` | `mac/instalar.sh [-SoloPropias]` |
+| `nuevo-proyecto.ps1 -Nombre mi-app` | `mac/nuevo-proyecto.sh mi-app` (acepta también `-Nombre`, `-Area`, `-SinGit`) |
+| `sincronizar-proyectos.ps1` | `mac/sincronizar-proyectos.sh` |
+| `nuevo-juego.ps1 -Nombre mi-juego` | `mac/nuevo-juego.sh mi-juego` |
+| `Nuevo / Adaptar / Sincronizar proyecto.cmd` | los mismos nombres con `.command` |
+
+Las skills y los `CLAUDE.md` se escriben una sola vez, con rutas de Windows: `mac/instalar.sh` las convierte
+al copiarlas a `~/.claude`. Edita siempre las de este repositorio, no las copias instaladas.
+En Mac, también las skills de diseño quedan fijadas a un commit revisado (en Windows, `npx` baja la última versión).
+Si cambias un `.ps1` o la lista de skills de terceros, haz el mismo cambio en `mac/proyectos.py`.
+
 ## Lo más fácil: doble clic
 
 El instalador deja en `Proyectos César` tres archivos y una guía (`EMPEZAR-AQUI.md`):
