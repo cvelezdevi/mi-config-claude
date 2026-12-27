@@ -62,6 +62,7 @@ Esta tabla y las skills propias mandan; las de plugins (Superpowers incluido) co
 | Deploy | `vercel:deploy` (preview; producción solo con confirmación) | agente `vercel:deployment-expert` |
 | Seguridad | `/security-review` | `vercel:client-side-security` (web) |
 | Diseñar o mejorar webs | `impeccable` | `design-taste-frontend`, `ui-ux-pro-max`, `frontend-design` (solo si César las pide) |
+| Web cinematográfica (video que avanza con el scroll) | `10k-websites` (solo si César la pide; usa servicios de pago) | — |
 | Design system | `design-system` | `design:design-system` |
 | Investigación UX, journey | `design-skills:ux-research`, `design-skills:journey-mapping` | `design:user-research` |
 | Figma → código | `figma:figma-design-to-code` | `figma:figma-use` |

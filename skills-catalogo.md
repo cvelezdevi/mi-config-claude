@@ -39,5 +39,8 @@ Pendiente de decidir: **Unity** sigue activo; ningún repositorio lo usa hoy.
 80 en Mac: 13 propias, 27 de diseño y animación, 40 de negocio. Las instala `instalar.ps1` o `mac/instalar.sh`. Ninguna para borrar.
 Para webs, `impeccable` es la principal y su revisión es obligatoria (regla 4 de `claude/CLAUDE-raiz.md`).
 
+`10k-websites` (instalada a mano el 2026-12-26 desde un ZIP; no la baja `instalar.sh`): webs con video que avanza con el scroll. Solo texto, sin
+scripts ni hooks. Usa Higgsfield (créditos de pago) y Hostinger, y sus enlaces de registro son de afiliado. Solo si César la pide.
+
 ## Siguiente revisión
 Al instalar algo nuevo o una vez al mes: "revisa mis skills" en una sesión de `mi-config-claude`.
