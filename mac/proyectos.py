@@ -42,7 +42,7 @@ def carpetas():
 def propiedades(texto):
     m = re.match(r"---\r?\n(.*?)\r?\n---", texto, re.S)
     pares = re.findall(r"^([A-Za-z_]+):[ \t]*(.*)$", m.group(1), re.M) if m else []
-    return {k: v.strip().strip('"') for k, v in pares}
+    return {k: re.sub(r'^"(.*)"$', r'\1', v.strip()) for k, v in pares}
 
 
 def poner_propiedad(texto, clave, valor):

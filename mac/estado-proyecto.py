@@ -44,7 +44,7 @@ def estado(cwd):
     docs = proyecto / "docs"
     inicio = leer(docs / "00-Inicio.md")
     m = re.match(r"---\r?\n(.*?)\r?\n---", inicio, re.S)
-    fm = {k: v.strip().strip('"') for k, v in
+    fm = {k: re.sub(r'^"(.*)"$', r'\1', v.strip()) for k, v in
           re.findall(r"^\s*([A-Za-z_]+)[ \t]*:[ \t]*(.*)$", m.group(1) if m else "", re.M)}
 
     total = hechas = propuestas = pendientes = 0
