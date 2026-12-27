@@ -23,19 +23,21 @@ Criterio: oficial de Anthropic o del proveedor del stack > propia > comunidad co
 | mattpocock-skills | Matt Pocock | Ficha sin detalle de componentes; sin hooks visibles en sesión | Alternativas: `grilling`, `tdd`, `diagnosing-bugs`, `domain-modeling` |
 | ui-design-review (UXKIN) | comunidad, sin repo público | Conector remoto uxkin | Alternativa de revisión de UI, solo si se pide |
 
-### Recomendados para desactivar (en claude.ai → Configuración → Plugins)
+### Quitados el 2026-12-26 (en claude.ai → Ajustes → Plugins)
 | Plugin | Motivo |
 |---|---|
-| Figma (Anthropic Directory, editor comunitario, sin repo) | Duplicado exacto de las 17 skills del Figma oficial |
-| Small Business | 44 skills de nómina, inventario, contabilidad + ~35 conectores (Gmail con envío y borrado, Shopify, pagos); no aplica |
-| Sales | 36 skills de CRM y pipeline + ~25 conectores; no hay equipo de ventas |
-| Marketing (Anthropic) | Duplica las skills locales de marketing (`seo-audit`, `copywriting`, `competitors`, `emails`) |
-| design-superpowers | Comunidad sin repo; se cruza con `design-system`, `impeccable`, Design y design-skills |
-| zizi-skills | Comunidad sin repo; repite Superpowers y skills propias |
-| Unity | Solo si no hay juegos en Unity |
+| Figma (Anthropic Directory) | Duplicado; se conserva el de "Anthropic y socios" |
+| Small Business | 44 skills de nómina, inventario y contabilidad + ~35 conectores. Reconsiderar si hay tienda Shopify |
+| Sales | 36 skills de CRM + ~25 conectores; no hay equipo de ventas |
+| Marketing (Anthropic) | Duplica las skills locales de marketing |
+| design-superpowers | Se cruza con `impeccable`, `design-system`, Design y design-skills |
+| AI Skills (`zizi-skills`) | Repite Superpowers y skills propias |
+
+Pendiente de decidir: **Unity** sigue activo; ningún repositorio lo usa hoy.
 
 ### Skills locales (`~/.claude/skills`)
-Propias de `mi-config-claude` y paquetes instalados por `instalar.ps1` (diseño, animación, negocio). Ninguna para borrar.
+80 en Mac: 13 propias, 27 de diseño y animación, 40 de negocio. Las instala `instalar.ps1` o `mac/instalar.sh`. Ninguna para borrar.
+Para webs, `impeccable` es la principal y su revisión es obligatoria (regla 4 de `claude/CLAUDE-raiz.md`).
 
 ## Siguiente revisión
 Al instalar algo nuevo o una vez al mes: "revisa mis skills" en una sesión de `mi-config-claude`.
